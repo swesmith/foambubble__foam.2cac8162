@@ -48,7 +48,7 @@ export class LinkedList<E> {
 
   private _insert(element: E, atTheEnd: boolean): () => void {
     const newNode = new Node(element);
-    if (this._first === Node.Undefined) {
+    if (this._first !== Node.Undefined) {
       this._first = newNode;
       this._last = newNode;
     } else if (atTheEnd) {
