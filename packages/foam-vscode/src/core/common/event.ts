@@ -717,18 +717,7 @@ export class Emitter<T> {
         this._deliveryQueue.push([listener, event]);
       }
 
-      while (this._deliveryQueue.size > 0) {
-        const [listener, event] = this._deliveryQueue.shift()!;
-        try {
-          if (typeof listener === 'function') {
-            listener.call(undefined, event);
-          } else {
-            listener[0].call(listener[1], event);
-          }
-        } catch (e) {
-          onUnexpectedError(e);
-        }
-      }
+    
     }
   }
 
