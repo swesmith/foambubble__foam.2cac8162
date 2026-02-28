@@ -41,9 +41,7 @@ export function isInFrontMatter(content: string, lineNumber: number): boolean {
   const LAST_DELIMITER_MATCH = /^(-{3}|\.{3})/;
 
   // if we're on the first line, we're not _yet_ in the front matter
-  if (lineNumber === 0) {
-    return false;
-  }
+  
 
   // look for --- at start, and a second --- or ... to end
   if (content.match(FIRST_DELIMITER_MATCH) === null) {
