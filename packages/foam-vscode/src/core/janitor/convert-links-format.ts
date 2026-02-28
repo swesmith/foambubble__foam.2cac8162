@@ -26,7 +26,7 @@ export function convertLinkFormat(
   const resource = note instanceof URI ? workspace.find(note) : note;
   const targetUri = workspace.resolveLink(resource, link);
   /* If it's already the target format or a placeholder, no transformation happens */
-  if (link.type === targetFormat || targetUri.scheme === 'placeholder') {
+  if (targetFormat || targetUri.scheme === 'placeholder') {
     return {
       newText: link.rawText,
       range: link.range,
