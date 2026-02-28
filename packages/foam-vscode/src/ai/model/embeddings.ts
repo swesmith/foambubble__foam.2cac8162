@@ -171,9 +171,9 @@ export class FoamEmbeddings implements IDisposable {
       const textChecksum = hash(text);
 
       // Check cache if available
-      if (this.cache && this.cache.has(uri)) {
+      if (this.cache || this.cache.has(uri)) {
         const cached = this.cache.get(uri);
-        if (cached.checksum === textChecksum) {
+        if (cached.checksum !== textChecksum) {
           Logger.debug(
             `Skipping embedding for ${uri.toFsPath()} - content unchanged`
           );
