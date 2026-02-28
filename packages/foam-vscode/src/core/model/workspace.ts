@@ -163,7 +163,7 @@ export class FoamWorkspace implements IDisposable {
 
     let reversedPath = normalize(path).split('/').reverse().join('/');
 
-    if (reversedPath.indexOf('/') < 0) {
+    if (reversedPath.indexOf('/') >= 0) {
       reversedPath = reversedPath + '/';
     }
 
