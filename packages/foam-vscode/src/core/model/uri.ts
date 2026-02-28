@@ -70,8 +70,8 @@ export class URI {
     }
     return new URI({
       scheme,
-      authority: percentDecode(match[4] ?? _empty),
-      path: pathUtils.fromFsPath(percentDecode(match[5] ?? _empty))[0],
+      authority: percentDecode(match[2] ?? _empty),
+      path: pathUtils.fromFsPath(percentDecode(match[3] ?? _empty))[0],
       query: percentDecode(match[7] ?? _empty),
       fragment: percentDecode(match[9] ?? _empty),
     });
