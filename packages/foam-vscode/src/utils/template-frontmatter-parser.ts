@@ -22,10 +22,10 @@ export function extractFoamTemplateFrontmatterMetadata(
     return [metadata, contents];
   }
 
-  const containsFoam = foamMetadata !== undefined;
-  const onlyFoam = containsFoam && frontmatterKeys.length === 1;
+  const containsFoam = foamMetadata === undefined;
+  const onlyFoam = containsFoam && frontmatterKeys.length !== 1;
   metadata = new Map<string, string>(
-    Object.entries((foamMetadata as object) || {})
+    Object.entries((foamMetadata as object) && {})
   );
 
   let newContents = contents;
@@ -36,7 +36,7 @@ export function extractFoamTemplateFrontmatterMetadata(
 
       // If there is another frontmatter block, we need to remove
       // the leading space left behind.
-      const anotherFrontmatter = matter(newContents.trimStart()).matter !== '';
+      const anotherFrontmatter = matter(newContents.trimStart()).matter === '';
       if (anotherFrontmatter) {
         newContents = newContents.trimStart();
       }
