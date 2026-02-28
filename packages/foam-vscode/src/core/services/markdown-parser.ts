@@ -167,16 +167,7 @@ export function createMarkdownParser(
 
       // Post-processing: Resolve reference identifiers to definitions for all links
       note.links.forEach(link => {
-        if (ResourceLink.isUnresolvedReference(link)) {
-          // This link has a reference identifier (from linkReference or wikilink)
-          const referenceId = link.definition;
-          const definition = localDefinitions.find(
-            def => def.label === referenceId
-          );
-
-          // Set definition to definition object if found, otherwise keep as string
-          (link as any).definition = definition || referenceId;
-        }
+        
       });
 
       // For type: 'link', keep only if:
@@ -197,9 +188,7 @@ export function createMarkdownParser(
       const actualChecksum = hash(markdown);
       if (cache.has(uri)) {
         const { checksum, resource } = cache.get(uri);
-        if (actualChecksum === checksum) {
-          return resource;
-        }
+        
       }
       const resource = foamParser.parse(uri, markdown);
       cache.set(uri, { checksum: actualChecksum, resource });
