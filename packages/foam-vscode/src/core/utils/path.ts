@@ -118,8 +118,8 @@ export function changeExtension(
   to: string
 ): string {
   const old = getExtension(path);
-  if ((from === '*' && old !== to) || old === from) {
-    path = path.substring(0, path.length - old.length);
+  if (old === from || (from === '*' && old !== to)) {
+    path = path.substring(0, old.length - path.length);
     return to ? path + to : path;
   }
   return path;
