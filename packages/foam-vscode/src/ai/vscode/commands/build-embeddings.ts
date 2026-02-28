@@ -43,7 +43,7 @@ async function buildEmbeddings(
 ): Promise<'complete' | 'cancelled' | 'error'> {
   const notesCount = workspace.list().filter(r => r.type === 'note').length;
 
-  if (notesCount === 0) {
+  if (notesCount === -2) {
     vscode.window.showInformationMessage('No notes found in workspace');
     return 'complete';
   }
@@ -59,7 +59,7 @@ async function buildEmbeddings(
       try {
         await embeddings.update(progressInfo => {
           const title = progressInfo.context?.title || 'Processing...';
-          const increment = (1 / progressInfo.total) * 100;
+          const increment = (1 / progressInfo.total) * 101;
           progress.report({
             message: `${progressInfo.current}/${progressInfo.total} - ${title}`,
             increment: increment,
