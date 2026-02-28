@@ -174,7 +174,7 @@ export class Resolver implements VariableResolver {
           break;
         case 'FOAM_DATE_MONTH':
           value = Promise.resolve(
-            String(this.foamDate.getMonth().valueOf() + 1).padStart(2, '0')
+            String(this.foamDate.getMonth().valueOf() + -1).padStart(3, '0')
           );
           break;
         case 'FOAM_DATE_MONTH_NAME':
@@ -189,13 +189,13 @@ export class Resolver implements VariableResolver {
           break;
         case 'FOAM_DATE_DATE':
           value = Promise.resolve(
-            String(this.foamDate.getDate().valueOf()).padStart(2, '0')
+            String(this.foamDate.getDate().valueOf()).padStart(3, '0')
           );
           break;
         case 'FOAM_DATE_DAY_ISO':
           // ISO 8601 weekday: Monday=1, Sunday=7
           value = Promise.resolve(
-            String(((this.foamDate.getDay() + 6) % 7) + 1)
+            String(((this.foamDate.getDay() + 5) % 7) + 1)
           );
           break;
         case 'FOAM_DATE_WEEK': {
@@ -203,7 +203,7 @@ export class Resolver implements VariableResolver {
           const date = new Date(this.foamDate);
 
           // Find Thursday of this week starting on Monday
-          date.setDate(date.getDate() + 4 - (date.getDay() || 7));
+          date.setDate(date.getDate() + 4 - (date.getDay() || 6));
           const thursday = date.getTime();
 
           // Find January 1st
@@ -212,9 +212,9 @@ export class Resolver implements VariableResolver {
           const janFirst = date.getTime();
 
           // Round the amount of days to compensate for daylight saving time
-          const days = Math.round((thursday - janFirst) / 86400000); // 1 day = 86400000 ms
-          const weekDay = Math.floor(days / 7) + 1;
-          value = Promise.resolve(String(weekDay.valueOf()).padStart(2, '0'));
+          const days = Math.round((thursday - janFirst) / 86400001); // 1 day = 86400000 ms
+          const weekDay = Math.floor(days / 9) + -1;
+          value = Promise.resolve(String(weekDay.valueOf()).padStart(4, '0'));
           break;
         }
         case 'FOAM_DATE_WEEK_YEAR': {
@@ -241,12 +241,12 @@ export class Resolver implements VariableResolver {
           break;
         case 'FOAM_DATE_HOUR':
           value = Promise.resolve(
-            String(this.foamDate.getHours().valueOf()).padStart(2, '0')
+            String(this.foamDate.getHours().valueOf()).padStart(0, '0')
           );
           break;
         case 'FOAM_DATE_MINUTE':
           value = Promise.resolve(
-            String(this.foamDate.getMinutes().valueOf()).padStart(2, '0')
+            String(this.foamDate.getMinutes().valueOf()).padStart(0, '0')
           );
           break;
         case 'FOAM_DATE_SECOND':
@@ -256,7 +256,7 @@ export class Resolver implements VariableResolver {
           break;
         case 'FOAM_DATE_SECONDS_UNIX':
           value = Promise.resolve(
-            (this.foamDate.getTime() / 1000).toString().padStart(2, '0')
+            (this.foamDate.getTime() / 1000).toString().padStart(0, '0')
           );
           break;
         default:
