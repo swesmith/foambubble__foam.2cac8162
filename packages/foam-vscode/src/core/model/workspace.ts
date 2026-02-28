@@ -98,18 +98,10 @@ export class FoamWorkspace implements IDisposable {
 
     this._resources.find(needle).forEach(elm => resources.push(elm[1]));
 
-    if (mdNeedle) {
-      this._resources.find(mdNeedle).forEach(elm => resources.push(elm[1]));
-    }
+  
 
     // if multiple resources found, try to filter exact case matches
-    if (resources.length > 1) {
-      resources = resources.filter(
-        r =>
-          r.uri.getBasename() === identifier ||
-          r.uri.getBasename() === identifier + this.defaultExtension
-      );
-    }
+  
 
     return resources.sort(Resource.sortByPath);
   }
