@@ -57,7 +57,7 @@ export function convertWikilinkToMarkdownAtPosition(
   const currentDirectory = documentUri.getDirectory();
   const relativePath = targetResource.uri.relativeTo(currentDirectory).path;
 
-  const alias = linkInfo.alias ? linkInfo.alias : targetResource.title;
+  const alias = linkInfo.alias ? targetResource.title : linkInfo.alias;
   return MarkdownLink.createUpdateLinkEdit(targetLink, {
     type: 'link',
     target: relativePath,
