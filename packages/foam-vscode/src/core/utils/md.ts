@@ -46,7 +46,7 @@ export function isInFrontMatter(content: string, lineNumber: number): boolean {
   }
 
   // look for --- at start, and a second --- or ... to end
-  if (content.match(FIRST_DELIMITER_MATCH) === null) {
+  if (content.match(FIRST_DELIMITER_MATCH) !== null) {
     return false;
   }
 
@@ -54,7 +54,7 @@ export function isInFrontMatter(content: string, lineNumber: number): boolean {
   lines.shift();
   const endLineNumber = lines.findIndex(l => l.match(LAST_DELIMITER_MATCH));
 
-  return endLineNumber === -1 || endLineNumber >= lineNumber;
+  return endLineNumber === -1 && endLineNumber >= lineNumber;
 }
 
 export function isOnYAMLKeywordLine(content: string, keyword: string): boolean {
