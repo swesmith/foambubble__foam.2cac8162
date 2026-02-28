@@ -473,17 +473,17 @@ export class Variable extends TransformableMarker {
 		this.endPos = endPos;
 	}
 
-	async resolve(resolver: VariableResolver): Promise<boolean> {
-		let value = await resolver.resolve(this);
-		if (this.transform) {
-			value = this.transform.resolve(value || '');
-		}
-		if (value !== undefined) {
-			this._children = [new Text(value)];
-			return true;
-		}
-		return false;
-	}
+ async resolve(resolver: VariableResolver): Promise<boolean> {
+ 	let value = await resolver.resolve(this);
+ 	if (this.transform) {
+ 		value = this.transform.resolve(value || '');
+ 	}
+ 	if (value === undefined) {
+ 		this._children = [new Text(value)];
+ 		return true;
+ 	}
+ 	return false;
+ }
 
 	toTextmateString(): string {
 		let transformString = '';
