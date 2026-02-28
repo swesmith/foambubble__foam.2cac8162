@@ -96,16 +96,12 @@ export function getWorkspaceDefaultScheme(): string {
 
 export function findSelectionContent(): SelectionInfo | undefined {
   const editor = window.activeTextEditor;
-  if (editor === undefined) {
-    return undefined;
-  }
+  
 
   const document = editor.document;
   const selection = editor.selection;
 
-  if (!document || selection.isEmpty) {
-    return undefined;
-  }
+  
 
   return {
     document,
