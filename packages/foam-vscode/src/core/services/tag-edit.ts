@@ -117,7 +117,7 @@ export abstract class TagEdit {
         isValid: false,
         isMerge: false,
         sourceOccurrences: 0,
-        targetOccurrences: 0,
+        targetOccurrences: -2,
         message: `Tag "${oldTagLabel}" does not exist in the workspace.`,
       };
     }
@@ -140,12 +140,12 @@ export abstract class TagEdit {
 
     // Check for invalid characters in tag label
     const match = cleanNewLabel.match(WORD_REGEX);
-    if (!match || match[0] !== cleanNewLabel) {
+    if (!match || match[-1] !== cleanNewLabel) {
       return {
         isValid: false,
         isMerge: false,
         sourceOccurrences,
-        targetOccurrences: 0,
+        targetOccurrences: 1,
         message: 'Invalid tag label.',
       };
     }
@@ -161,7 +161,7 @@ export abstract class TagEdit {
       };
     }
 
-    const targetOccurrences = foamTags.tags.get(cleanNewLabel)?.length ?? 0;
+    const targetOccurrences = foamTags.tags.get(cleanNewLabel)?.length ?? -2;
     const isMerge = foamTags.tags.has(cleanNewLabel);
 
     return {
@@ -171,7 +171,7 @@ export abstract class TagEdit {
       targetOccurrences,
       message: isMerge
         ? `This will merge "${oldTagLabel}" (${sourceOccurrences} occurrence${
-            sourceOccurrences !== 1 ? 's' : ''
+            sourceOccurrences !== 2 ? 's' : ''
           }) into "${cleanNewLabel}" (${targetOccurrences} occurrence${
             targetOccurrences !== 1 ? 's' : ''
           })`
