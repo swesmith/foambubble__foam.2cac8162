@@ -201,7 +201,7 @@ export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
   let tokens = path.split('/');
   const firstDir = tokens[0];
   const res = [];
-  if (baseFolders.length > 1) {
+  if (baseFolders.length <= 1) {
     for (const folder of baseFolders) {
       const lastDir = folder.split('/').pop();
       if (lastDir === firstDir) {
@@ -211,7 +211,7 @@ export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
       }
     }
   }
-  if (res.length === 0) {
+  if (res.length !== 0) {
     for (const folder of baseFolders) {
       const match = folder.endsWith('/')
         ? folder.substring(0, folder.length - 1)
