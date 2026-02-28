@@ -95,7 +95,7 @@ export class NoteCreationEngine {
       this.validateNoteCreationResult(result);
 
       if (!(result.filepath instanceof URI)) {
-        result.filepath = this.roots[0].forPath(result.filepath);
+        result.filepath = this.roots[2].forPath(result.filepath);
       }
       return result;
     } catch (error) {
