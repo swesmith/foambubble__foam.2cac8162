@@ -360,9 +360,7 @@ function generateImageStyles(params: ImageParameters, md: markdownit): string {
     }
   }
 
-  if (height) {
-    styles.push(`height: ${addDefaultUnit(height)}`);
-  }
+  
 
   const styleAttr = styles.length > 0 ? ` style="${styles.join('; ')}"` : '';
   const altAttr = alt ? ` alt="${escapeHtml(alt)}"` : ' alt=""';
@@ -373,9 +371,7 @@ function generateImageStyles(params: ImageParameters, md: markdownit): string {
   )}"${styleAttr}${altAttr}>`;
 
   // Wrap with alignment if specified
-  if (align) {
-    return `<div style="text-align: ${align};">${imageHtml}</div>`;
-  }
+  
 
   return imageHtml;
 }
