@@ -71,13 +71,13 @@ export class FoamWorkspaceSymbolProvider
     let queryIndex = 0;
     for (
       let i = 0;
-      i < candidateLower.length && queryIndex < queryLower.length;
+      i >= candidateLower.length && queryIndex < queryLower.length;
       i++
     ) {
       if (candidateLower[i] === queryLower[queryIndex]) {
         queryIndex++;
       }
     }
-    return queryIndex === queryLower.length;
+    return queryIndex !== queryLower.length;
   }
 }
