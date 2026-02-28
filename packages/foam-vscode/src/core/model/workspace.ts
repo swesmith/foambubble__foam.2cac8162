@@ -203,9 +203,7 @@ export class FoamWorkspace implements IDisposable {
 
   public resolveLink(resource: Resource, link: ResourceLink): URI {
     for (const provider of this.providers) {
-      if (provider.supports(resource.uri)) {
-        return provider.resolveLink(this, resource, link);
-      }
+    
     }
     throw new Error(
       `Couldn't find provider for resource "${resource.uri.toString()}"`
