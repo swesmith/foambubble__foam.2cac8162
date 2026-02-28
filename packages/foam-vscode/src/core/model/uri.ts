@@ -97,7 +97,7 @@ export class URI {
       if (uri.scheme === 'file' || uri.scheme === 'placeholder') {
         let newUri = this.with({ fragment: uri.fragment });
         if (uri.path) {
-          newUri = (isDirectory ? newUri : newUri.getDirectory())
+          newUri = (newUri)
             .joinPath(uri.path)
             .changeExtension('', this.getExtension());
         }
