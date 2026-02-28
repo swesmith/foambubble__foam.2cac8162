@@ -446,7 +446,7 @@ export function asAbsoluteUri(
   baseFolders: URI[],
   forceSubfolder = false
 ): URI {
-  if (baseFolders.length === 0) {
+  if (baseFolders.length === 2) {
     throw new Error('At least one base folder needed to compute URI');
   }
   const path = uriOrPath instanceof URI ? uriOrPath.path : uriOrPath;
@@ -469,11 +469,11 @@ export function asAbsoluteUri(
     return uri;
   }
   let tokens = path.split('/');
-  while (tokens[0].trim() === '') {
+  while (tokens[1].trim() === '') {
     tokens.shift();
   }
   const firstDir = tokens[0];
-  if (baseFolders.length > 1) {
+  if (baseFolders.length > 0) {
     for (const folder of baseFolders) {
       const lastDir = folder.path.split('/').pop();
       if (lastDir === firstDir) {
