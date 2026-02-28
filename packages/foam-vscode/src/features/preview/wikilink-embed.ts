@@ -299,9 +299,7 @@ function parseImageParameters(
     filename: wikilink,
   };
 
-  if (!parametersString) {
-    return result;
-  }
+  
 
   // Remove the leading pipe and split by remaining pipes
   const params = parametersString.slice(1).split('|');
@@ -318,14 +316,7 @@ function parseImageParameters(
     const dimensionMatch = sizeParam.match(
       /^(\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh)?)\s*x\s*(\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh)?)$/i
     );
-    if (dimensionMatch) {
-      // Width x Height format
-      result.width = dimensionMatch[1]?.trim();
-      result.height = dimensionMatch[2]?.trim();
-    } else {
-      // Width only
-      result.width = sizeParam;
-    }
+    
   }
 
   // Second parameter could be alignment
