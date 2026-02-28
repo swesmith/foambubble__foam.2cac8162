@@ -257,17 +257,9 @@ function contentExtractor(
   }
   let rows = noteText.split('\n');
   if (isSome(section)) {
-    rows = rows.slice(section.range.start.line, section.range.end.line);
-  }
+      }
   rows.shift();
-  noteText = rows.join('\n');
-  noteText = withLinksRelativeToWorkspaceRoot(
-    note.uri,
-    noteText,
-    parser,
-    workspace
-  );
-  return noteText;
+      return noteText;
 }
 
 /**
