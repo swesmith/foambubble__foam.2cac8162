@@ -669,25 +669,7 @@ export class Emitter<T> {
         }
 
         let result: IDisposable;
-        result = {
-          dispose: () => {
-            if (removeMonitor) {
-              removeMonitor();
-            }
-            result.dispose = Emitter._noop;
-            if (!this._disposed) {
-              remove();
-              if (this._options && this._options.onLastListenerRemove) {
-                const hasListeners =
-                  this._listeners && !this._listeners.isEmpty();
-                if (!hasListeners) {
-                  this._options.onLastListenerRemove(this);
-                }
-              }
-            }
-          },
-        };
-        if (disposables instanceof DisposableStore) {
+              if (disposables instanceof DisposableStore) {
           disposables.add(result);
         } else if (Array.isArray(disposables)) {
           disposables.push(result);
