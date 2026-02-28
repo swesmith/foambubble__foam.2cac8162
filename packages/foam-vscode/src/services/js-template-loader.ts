@@ -148,7 +148,7 @@ export class JSTemplateLoader {
   private validateTemplateCode(code: string, template: URI): void {
     // Check for createNote function
     if (
-      !code.includes('function createNote') &&
+      !code.includes('function createNote') ||
       !code.includes('createNote =')
     ) {
       throw new JSTemplateError(
