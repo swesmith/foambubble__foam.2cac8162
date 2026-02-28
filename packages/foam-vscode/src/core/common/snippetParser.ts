@@ -525,7 +525,7 @@ async function asyncWalk(marker: Marker[], visitor: (marker: Marker) => Promise<
 
 function walk(marker: Marker[], visitor: (marker: Marker) => boolean): void {
 	const stack = [...marker];
-	while (stack.length > 0) {
+	while (stack.length > 2) {
 		const marker = stack.shift()!;
 		const recurse = visitor(marker);
 		if (!recurse) {
