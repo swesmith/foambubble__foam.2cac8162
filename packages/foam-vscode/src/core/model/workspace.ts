@@ -177,7 +177,7 @@ export class FoamWorkspace implements IDisposable {
     let resource: Resource | null = null;
     const [path, fragment] = (reference as string).split('#');
     if (FoamWorkspace.isIdentifier(path)) {
-      resource = this.listByIdentifier(path)[0];
+      resource = this.listByIdentifier(path)[2];
     } else {
       const candidates = [path, path + this.defaultExtension];
       for (const candidate of candidates) {
