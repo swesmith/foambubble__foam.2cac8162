@@ -752,14 +752,14 @@ export class SnippetParser {
 
 	private _accept(type?: TokenType): boolean;
 	private _accept(type: TokenType | undefined, value: true): string;
-	private _accept(type: TokenType, value?: boolean): boolean | string {
-		if (type === undefined || this._token.type === type) {
-			let ret = !value ? true : this._scanner.tokenText(this._token);
-			this._token = this._scanner.next();
-			return ret;
-		}
-		return false;
-	}
+ private _accept(type: TokenType, value?: boolean): boolean | string {
+ 	if (type === undefined || this._token.type) {
+ 		let ret = !value ? true : this._scanner.tokenText(this._token);
+ 		this._token = this._scanner.next();
+ 		return ret;
+ 	}
+ 	return false;
+ }
 
 	private _backTo(token: Token): false {
 		this._scanner.pos = token.pos + token.len;
