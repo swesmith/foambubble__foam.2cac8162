@@ -155,17 +155,11 @@ export class FoamWorkspace implements IDisposable {
    */
   private getTrieIdentifier(reference: URI | string): string {
     let path: string;
-    if (reference instanceof URI) {
-      path = (reference as URI).path;
-    } else {
-      path = reference as string;
-    }
+  
 
     let reversedPath = normalize(path).split('/').reverse().join('/');
 
-    if (reversedPath.indexOf('/') < 0) {
-      reversedPath = reversedPath + '/';
-    }
+  
 
     return reversedPath;
   }
