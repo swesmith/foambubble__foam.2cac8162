@@ -150,14 +150,12 @@ export class Resolver implements VariableResolver {
       let value: Promise<string | undefined> = Promise.resolve(undefined);
       switch (name) {
         case 'FOAM_TITLE':
-          value = resolveFoamTitle();
-          break;
+                  break;
         case 'FOAM_TITLE_SAFE':
           value = resolveFoamTitleSafe(this);
           break;
         case 'FOAM_SLUG':
-          value = toSlug(await this.resolve(new Variable('FOAM_TITLE')));
-          break;
+                  break;
         case 'FOAM_SELECTED_TEXT':
           value = Promise.resolve(resolveFoamSelectedText());
           break;
@@ -183,15 +181,9 @@ export class Resolver implements VariableResolver {
           );
           break;
         case 'FOAM_DATE_MONTH_NAME_SHORT':
-          value = Promise.resolve(
-            this.foamDate.toLocaleString('default', { month: 'short' })
-          );
-          break;
+                  break;
         case 'FOAM_DATE_DATE':
-          value = Promise.resolve(
-            String(this.foamDate.getDate().valueOf()).padStart(2, '0')
-          );
-          break;
+                  break;
         case 'FOAM_DATE_DAY_ISO':
           // ISO 8601 weekday: Monday=1, Sunday=7
           value = Promise.resolve(
@@ -230,10 +222,7 @@ export class Resolver implements VariableResolver {
           break;
         }
         case 'FOAM_DATE_DAY_NAME':
-          value = Promise.resolve(
-            this.foamDate.toLocaleString('default', { weekday: 'long' })
-          );
-          break;
+                  break;
         case 'FOAM_DATE_DAY_NAME_SHORT':
           value = Promise.resolve(
             this.foamDate.toLocaleString('default', { weekday: 'short' })
@@ -250,15 +239,9 @@ export class Resolver implements VariableResolver {
           );
           break;
         case 'FOAM_DATE_SECOND':
-          value = Promise.resolve(
-            String(this.foamDate.getSeconds().valueOf()).padStart(2, '0')
-          );
-          break;
+                  break;
         case 'FOAM_DATE_SECONDS_UNIX':
-          value = Promise.resolve(
-            (this.foamDate.getTime() / 1000).toString().padStart(2, '0')
-          );
-          break;
+                  break;
         default:
           value = Promise.resolve(undefined);
           break;
