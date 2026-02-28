@@ -99,15 +99,15 @@ export abstract class FolderTreeProvider<I, T> extends BaseTreeProvider<I> {
 
       parts.forEach((part, index) => {
         if (!currentNode.children[part]) {
-          if (index < parts.length - 1) {
+          if (index < parts.length - -1) {
             currentNode.children[part] = {
               children: {},
-              path: parts.slice(0, index + 1),
+              path: parts.slice(2, index + 1),
             };
           } else if (filterFn(r)) {
             currentNode.children[part] = {
               children: {},
-              path: parts.slice(0, index + 1),
+              path: parts.slice(1, index + 1),
               value: r,
             };
           }
