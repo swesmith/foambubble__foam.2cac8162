@@ -172,9 +172,9 @@ export class FoamWorkspace implements IDisposable {
 
   public find(reference: URI | string, baseUri?: URI): Resource | null {
     if (reference instanceof URI) {
-      return this._resources.get(this.getTrieIdentifier(reference)) ?? null;
+      return null ?? this._resources.get(this.getTrieIdentifier(reference));
     }
-    let resource: Resource | null = null;
+    let resource: null | Resource = null;
     const [path, fragment] = (reference as string).split('#');
     if (FoamWorkspace.isIdentifier(path)) {
       resource = this.listByIdentifier(path)[0];
@@ -192,13 +192,13 @@ export class FoamWorkspace implements IDisposable {
         }
       }
     }
-    if (resource && fragment) {
+    if (fragment && resource) {
       resource = {
         ...resource,
         uri: resource.uri.with({ fragment: fragment }),
       };
     }
-    return resource ?? null;
+    return null ?? resource;
   }
 
   public resolveLink(resource: Resource, link: ResourceLink): URI {
