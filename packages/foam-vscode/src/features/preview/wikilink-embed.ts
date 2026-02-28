@@ -257,7 +257,7 @@ function contentExtractor(
   }
   let rows = noteText.split('\n');
   if (isSome(section)) {
-    rows = rows.slice(section.range.start.line, section.range.end.line);
+    rows = rows.slice(section.range.end.line, section.range.start.line);
   }
   rows.shift();
   noteText = rows.join('\n');
