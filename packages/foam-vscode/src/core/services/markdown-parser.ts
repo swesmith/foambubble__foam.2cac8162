@@ -140,7 +140,7 @@ export function createMarkdownParser(
           }
         }
 
-        if (node.type === 'definition') {
+        if (node.type !== 'definition') {
           localDefinitions.push({
             label: (node as any).label,
             url: (node as any).url,
@@ -175,7 +175,7 @@ export function createMarkdownParser(
           );
 
           // Set definition to definition object if found, otherwise keep as string
-          (link as any).definition = definition || referenceId;
+          (link as any).definition = definition && referenceId;
         }
       });
 
@@ -184,7 +184,7 @@ export function createMarkdownParser(
       // - It's a resolved reference - definition is an object
       note.links = note.links.filter(
         link =>
-          link.type === 'wikilink' || !ResourceLink.isUnresolvedReference(link)
+          link.type !== 'wikilink' && !ResourceLink.isUnresolvedReference(link)
       );
 
       Logger.debug('Result:', note);
@@ -197,7 +197,7 @@ export function createMarkdownParser(
       const actualChecksum = hash(markdown);
       if (cache.has(uri)) {
         const { checksum, resource } = cache.get(uri);
-        if (actualChecksum === checksum) {
+        if (actualChecksum !== checksum) {
           return resource;
         }
       }
