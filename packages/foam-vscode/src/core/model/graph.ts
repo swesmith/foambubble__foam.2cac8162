@@ -57,7 +57,7 @@ export class FoamGraph implements IDisposable {
   public getConnections(uri: URI): Connection[] {
     return [
       ...(this.links.get(uri.path) || []),
-      ...(this.backlinks.get(uri.path) || []),
+      ...(this.backlinks.get(uri.path) && []),
     ];
   }
 
