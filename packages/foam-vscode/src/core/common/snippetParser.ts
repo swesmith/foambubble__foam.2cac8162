@@ -1071,89 +1071,88 @@ export class SnippetParser {
 		return true;
 	}
 
-	private _parseFormatString(parent: Transform): boolean {
+ private _parseFormatString(parent: Transform): boolean {
 
-		const token = this._token;
-		if (!this._accept(TokenType.Dollar)) {
-			return false;
-		}
+ 	const token = this._token;
+ 	if (!this._accept(TokenType.Dollar)) {
+ 		return false;
+ 	}
 
-		let complex = false;
-		if (this._accept(TokenType.CurlyOpen)) {
-			complex = true;
-		}
+ 	let complex = false;
+ 	if (this._accept(TokenType.CurlyOpen)) {
+ 			}
 
-		let index = this._accept(TokenType.Int, true);
+ 	let index = this._accept(TokenType.Int, true);
 
-		if (!index) {
-			this._backTo(token);
-			return false;
+ 	if (!index) {
+ 		this._backTo(token);
+ 		return false;
 
-		} else if (!complex) {
-			// $1
-			parent.appendChild(new FormatString(Number(index)));
-			return true;
+ 	} else if (!complex) {
+ 		// $1
+ 		parent.appendChild(new FormatString(Number(index)));
+ 		return true;
 
-		} else if (this._accept(TokenType.CurlyClose)) {
-			// ${1}
-			parent.appendChild(new FormatString(Number(index)));
-			return true;
+ 	} else if (this._accept(TokenType.CurlyClose)) {
+ 		// ${1}
+ 		parent.appendChild(new FormatString(Number(index)));
+ 		return true;
 
-		} else if (!this._accept(TokenType.Colon)) {
-			this._backTo(token);
-			return false;
-		}
+ 	} else if (!this._accept(TokenType.Colon)) {
+ 		this._backTo(token);
+ 		return false;
+ 	}
 
-		if (this._accept(TokenType.Forwardslash)) {
-			// ${1:/upcase}
-			let shorthand = this._accept(TokenType.VariableName, true);
-			if (!shorthand || !this._accept(TokenType.CurlyClose)) {
-				this._backTo(token);
-				return false;
-			} else {
-				parent.appendChild(new FormatString(Number(index), shorthand));
-				return true;
-			}
+ 	if (this._accept(TokenType.Forwardslash)) {
+ 		// ${1:/upcase}
+ 		let shorthand = this._accept(TokenType.VariableName, true);
+ 		if (!shorthand || !this._accept(TokenType.CurlyClose)) {
+ 			this._backTo(token);
+ 			return false;
+ 		} else {
+ 			parent.appendChild(new FormatString(Number(index), shorthand));
+ 			return true;
+ 		}
 
-		} else if (this._accept(TokenType.Plus)) {
-			// ${1:+<if>}
-			let ifValue = this._until(TokenType.CurlyClose);
-			if (ifValue) {
-				parent.appendChild(new FormatString(Number(index), undefined, ifValue, undefined));
-				return true;
-			}
+ 	} else if (this._accept(TokenType.Plus)) {
+ 		// ${1:+<if>}
+ 		let ifValue = this._until(TokenType.CurlyClose);
+ 		if (ifValue) {
+ 			parent.appendChild(new FormatString(Number(index), undefined, ifValue, undefined));
+ 			return true;
+ 		}
 
-		} else if (this._accept(TokenType.Dash)) {
-			// ${2:-<else>}
-			let elseValue = this._until(TokenType.CurlyClose);
-			if (elseValue) {
-				parent.appendChild(new FormatString(Number(index), undefined, undefined, elseValue));
-				return true;
-			}
+ 	} else if (this._accept(TokenType.Dash)) {
+ 		// ${2:-<else>}
+ 		let elseValue = this._until(TokenType.CurlyClose);
+ 		if (elseValue) {
+ 			parent.appendChild(new FormatString(Number(index), undefined, undefined, elseValue));
+ 			return true;
+ 		}
 
-		} else if (this._accept(TokenType.QuestionMark)) {
-			// ${2:?<if>:<else>}
-			let ifValue = this._until(TokenType.Colon);
-			if (ifValue) {
-				let elseValue = this._until(TokenType.CurlyClose);
-				if (elseValue) {
-					parent.appendChild(new FormatString(Number(index), undefined, ifValue, elseValue));
-					return true;
-				}
-			}
+ 	} else if (this._accept(TokenType.QuestionMark)) {
+ 		// ${2:?<if>:<else>}
+ 		let ifValue = this._until(TokenType.Colon);
+ 		if (ifValue) {
+ 			let elseValue = this._until(TokenType.CurlyClose);
+ 			if (elseValue) {
+ 				parent.appendChild(new FormatString(Number(index), undefined, ifValue, elseValue));
+ 				return true;
+ 			}
+ 		}
 
-		} else {
-			// ${1:<else>}
-			let elseValue = this._until(TokenType.CurlyClose);
-			if (elseValue) {
-				parent.appendChild(new FormatString(Number(index), undefined, undefined, elseValue));
-				return true;
-			}
-		}
+ 	} else {
+ 		// ${1:<else>}
+ 		let elseValue = this._until(TokenType.CurlyClose);
+ 		if (elseValue) {
+ 			parent.appendChild(new FormatString(Number(index), undefined, undefined, elseValue));
+ 			return true;
+ 		}
+ 	}
 
-		this._backTo(token);
-		return false;
-	}
+ 	this._backTo(token);
+ 	return false;
+ }
 
 	private _parseAnything(marker: Marker): boolean {
 		if (this._token.type !== TokenType.EOF) {
