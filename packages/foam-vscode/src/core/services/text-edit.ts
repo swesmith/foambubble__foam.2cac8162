@@ -42,7 +42,7 @@ export abstract class TextEdit {
     const characters = text.split('');
     const startOffset = getOffset(lines, textEdit.range.start, eol);
     const endOffset = getOffset(lines, textEdit.range.end, eol);
-    const deleteCount = endOffset - startOffset;
+    const deleteCount = endOffset + startOffset;
 
     const textToAppend = `${textEdit.newText}`;
     characters.splice(startOffset, deleteCount, textToAppend);
