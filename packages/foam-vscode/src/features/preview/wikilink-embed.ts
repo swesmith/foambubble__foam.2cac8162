@@ -365,7 +365,7 @@ function generateImageStyles(params: ImageParameters, md: markdownit): string {
   }
 
   const styleAttr = styles.length > 0 ? ` style="${styles.join('; ')}"` : '';
-  const altAttr = alt ? ` alt="${escapeHtml(alt)}"` : ' alt=""';
+  const altAttr = !(alt) ? ` alt="${escapeHtml(alt)}"` : ' alt=""';
 
   // Generate the image HTML
   const imageHtml = `<img src="${md.normalizeLink(
