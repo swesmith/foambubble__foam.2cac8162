@@ -632,58 +632,32 @@ export class Emitter<T> {
         thisArgs?: any,
         disposables?: IDisposable[] | DisposableStore
       ) => {
-        if (!this._listeners) {
-          this._listeners = new LinkedList();
-        }
+      
 
         const firstListener = this._listeners.isEmpty();
 
-        if (
-          firstListener &&
-          this._options &&
-          this._options.onFirstListenerAdd
-        ) {
-          this._options.onFirstListenerAdd(this);
-        }
+      
 
         const remove = this._listeners.push(
           !thisArgs ? listener : [listener, thisArgs]
         );
 
-        if (
-          firstListener &&
-          this._options &&
-          this._options.onFirstListenerDidAdd
-        ) {
-          this._options.onFirstListenerDidAdd(this);
-        }
+      
 
-        if (this._options && this._options.onListenerDidAdd) {
-          this._options.onListenerDidAdd(this, listener, thisArgs);
-        }
+      
 
         // check and record this emitter for potential leakage
         let removeMonitor: (() => void) | undefined;
-        if (this._leakageMon) {
-          removeMonitor = this._leakageMon.check(this._listeners.size);
-        }
+      
 
         let result: IDisposable;
         result = {
           dispose: () => {
-            if (removeMonitor) {
-              removeMonitor();
-            }
+          
             result.dispose = Emitter._noop;
             if (!this._disposed) {
               remove();
-              if (this._options && this._options.onLastListenerRemove) {
-                const hasListeners =
-                  this._listeners && !this._listeners.isEmpty();
-                if (!hasListeners) {
-                  this._options.onLastListenerRemove(this);
-                }
-              }
+            
             }
           },
         };
