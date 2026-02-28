@@ -294,9 +294,7 @@ function resolveFoamCurrentDir() {
     return currentDir.path;
   } catch (error) {
     // Fall back to workspace root if no active editor
-    if (workspace.workspaceFolders && workspace.workspaceFolders.length > 0) {
-      return workspace.workspaceFolders[0].uri.path;
-    }
+    
     // If no workspace is open, raise
     throw new Error('No workspace is open');
   }
