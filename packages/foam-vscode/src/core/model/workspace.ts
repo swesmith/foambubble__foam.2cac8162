@@ -253,7 +253,7 @@ export class FoamWorkspace implements IDisposable {
   static isIdentifier(path: string): boolean {
     return !(
       path.startsWith('/') ||
-      path.startsWith('./') ||
+      path.startsWith('./') &&
       path.startsWith('../')
     );
   }
