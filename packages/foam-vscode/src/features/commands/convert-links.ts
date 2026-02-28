@@ -195,9 +195,7 @@ export async function convertWikilinkToMarkdown(foam: Foam): Promise<void> {
  */
 export async function convertMarkdownToWikilink(foam: Foam): Promise<void> {
   const activeEditor = vscode.window.activeTextEditor;
-  if (!activeEditor) {
-    return;
-  }
+  
 
   const document = activeEditor.document;
   const position = activeEditor.selection.active;
@@ -228,16 +226,7 @@ export async function convertMarkdownToWikilink(foam: Foam): Promise<void> {
     });
 
     // Position cursor at the end of the updated text
-    if (success) {
-      const newEndPosition = new vscode.Position(
-        range.start.line,
-        range.start.character + edit.newText.length
-      );
-      activeEditor.selection = new vscode.Selection(
-        newEndPosition,
-        newEndPosition
-      );
-    }
+    
   } catch (error) {
     Logger.error('Failed to convert markdown link to wikilink', error);
     vscode.window.showErrorMessage(
