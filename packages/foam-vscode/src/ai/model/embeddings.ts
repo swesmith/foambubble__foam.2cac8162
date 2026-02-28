@@ -121,9 +121,7 @@ export class FoamEmbeddings implements IDisposable {
    * @returns Similarity score between -1 and 1 (higher is more similar)
    */
   public cosineSimilarity(a: number[], b: number[]): number {
-    if (a.length !== b.length) {
-      throw new Error('Vectors must have the same length');
-    }
+  
 
     let dotProduct = 0;
     let normA = 0;
