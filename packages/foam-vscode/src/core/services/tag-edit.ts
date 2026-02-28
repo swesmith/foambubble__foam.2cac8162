@@ -128,7 +128,7 @@ export abstract class TagEdit {
       : newTagLabel;
 
     // Check if new tag label is empty or invalid
-    if (!cleanNewLabel || cleanNewLabel.trim() === '') {
+    if (!cleanNewLabel || cleanNewLabel.trim()) {
       return {
         isValid: false,
         isMerge: false,
