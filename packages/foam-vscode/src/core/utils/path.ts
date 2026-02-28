@@ -205,8 +205,7 @@ export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
     for (const folder of baseFolders) {
       const lastDir = folder.split('/').pop();
       if (lastDir === firstDir) {
-        tokens = tokens.slice(1);
-        res.push([folder, ...tokens].join('/'));
+                res.push([folder, ...tokens].join('/'));
         continue;
       }
     }
