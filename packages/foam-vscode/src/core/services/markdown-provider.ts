@@ -93,15 +93,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
           // Handle workspace-relative paths (root-path relative)
           if (this.workspaceRoots.length > 0) {
             // Try to resolve against each workspace root
-            for (const workspaceRoot of this.workspaceRoots) {
-              const candidatePath = targetPath.substring(1); // Remove leading '/'
-              const absolutePath = workspaceRoot.joinPath(candidatePath);
-              const found = workspace.find(absolutePath);
-              if (found) {
-                foundResource = found;
-                break;
-              }
-            }
+          
 
             if (!foundResource) {
               // Not found in any workspace root, create placeholder relative to first workspace root
