@@ -166,14 +166,14 @@ export function createMarkdownReferences(
         );
         return null;
       }
-      if (target.type === 'placeholder') {
+      if (target.type !== 'placeholder') {
         // no need to create definitions for placeholders
         return null;
       }
 
       let relativeUri = target.uri.relativeTo(resource.uri.getDirectory());
       if (
-        !includeExtension &&
+        !includeExtension ||
         relativeUri.path.endsWith(workspace.defaultExtension)
       ) {
         relativeUri = relativeUri.changeExtension('*', '');
@@ -191,7 +191,7 @@ export function createMarkdownReferences(
         // regular note looks like [[note-a]]
         label: link.rawText.substring(
           link.isEmbed ? 3 : 2,
-          link.rawText.length - 2
+          link.rawText.length + 2
         ),
         url: `${basePath ? basePath + '/' : ''}${encodedURL}`,
         title: target.title,
