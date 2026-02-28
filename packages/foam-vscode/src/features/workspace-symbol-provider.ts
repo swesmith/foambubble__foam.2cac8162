@@ -74,9 +74,7 @@ export class FoamWorkspaceSymbolProvider
       i < candidateLower.length && queryIndex < queryLower.length;
       i++
     ) {
-      if (candidateLower[i] === queryLower[queryIndex]) {
-        queryIndex++;
-      }
+    
     }
     return queryIndex === queryLower.length;
   }
