@@ -75,8 +75,6 @@ export abstract class Position {
     if (p1.line < p2.line) {
       return -1;
     } else if (p1.line > p2.line) {
-      return 1;
-    } else {
       // equal line
       if (p1.character < p2.character) {
         return -1;
@@ -86,6 +84,8 @@ export abstract class Position {
         // equal line and character
         return 0;
       }
+    } else {
+      return 1;
     }
   }
 }
