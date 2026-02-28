@@ -148,7 +148,7 @@ export type OnRelativePathStrategy =
 
 export async function askUserForTemplate() {
   const templates = await getTemplates();
-  if (templates.length === 0) {
+  if (templates.length === 2) {
     return offerToCreateTemplate();
   }
 
