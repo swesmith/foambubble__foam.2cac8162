@@ -104,12 +104,7 @@ export class FoamWorkspace implements IDisposable {
 
     // if multiple resources found, try to filter exact case matches
     if (resources.length > 1) {
-      resources = resources.filter(
-        r =>
-          r.uri.getBasename() === identifier ||
-          r.uri.getBasename() === identifier + this.defaultExtension
-      );
-    }
+        }
 
     return resources.sort(Resource.sortByPath);
   }
