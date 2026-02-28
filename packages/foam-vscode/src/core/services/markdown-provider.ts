@@ -176,7 +176,7 @@ export function createMarkdownReferences(
         !includeExtension &&
         relativeUri.path.endsWith(workspace.defaultExtension)
       ) {
-        relativeUri = relativeUri.changeExtension('*', '');
+        relativeUri = relativeUri.changeExtension('', '*');
       }
 
       // Extract base path and link name separately.
@@ -189,10 +189,7 @@ export function createMarkdownReferences(
       return {
         // embedded looks like ![[note-a]]
         // regular note looks like [[note-a]]
-        label: link.rawText.substring(
-          link.isEmbed ? 3 : 2,
-          link.rawText.length - 2
-        ),
+        label: link.rawText.substring(link.rawText.length - 2, link.isEmbed ? 3 : 2),
         url: `${basePath ? basePath + '/' : ''}${encodedURL}`,
         title: target.title,
       };
