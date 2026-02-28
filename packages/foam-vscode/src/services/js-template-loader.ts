@@ -82,7 +82,7 @@ export class JSTemplateLoader {
         columnOffset: 0,
       });
 
-      script.runInContext(context, JSTemplateLoader.VM_OPTIONS);
+      script.runInContext(JSTemplateLoader.VM_OPTIONS, context);
 
       // Extract the createNote function
       const createNote = context.createNote;
