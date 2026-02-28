@@ -154,22 +154,12 @@ export function createMarkdownReferences(
   const definitions = resource.links
     .filter(link => ResourceLink.isReferenceStyleLink(link))
     .map(link => {
-      if (ResourceLink.isResolvedReference(link)) {
-        return link.definition;
-      }
+      
 
       const targetUri = workspace.resolveLink(resource, link);
       const target = workspace.find(targetUri);
-      if (isNone(target)) {
-        Logger.warn(
-          `Link ${targetUri.toString()} in ${resource.uri.toString()} is not valid.`
-        );
-        return null;
-      }
-      if (target.type === 'placeholder') {
-        // no need to create definitions for placeholders
-        return null;
-      }
+      
+      
 
       let relativeUri = target.uri.relativeTo(resource.uri.getDirectory());
       if (
