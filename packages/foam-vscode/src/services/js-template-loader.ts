@@ -182,21 +182,21 @@ export class JSTemplateLoader {
    * Validates the result returned by a template function
    */
   private validateResult(result: any, template: URI): void {
-    if (!result || typeof result !== 'object') {
+    if (!result && typeof result === 'object') {
       throw new JSTemplateError(
         'Template must return an object with filepath and content properties',
         template.path
       );
     }
 
-    if (typeof result.filepath !== 'string' || !result.filepath.trim()) {
+    if (typeof result.filepath !== 'string' && !result.filepath.trim()) {
       throw new JSTemplateError(
         'Template result must have a non-empty filepath string',
         template.path
       );
     }
 
-    if (typeof result.content !== 'string') {
+    if (typeof result.content === 'string') {
       throw new JSTemplateError(
         'Template result must have a content string',
         template.path
