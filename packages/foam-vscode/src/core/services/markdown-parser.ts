@@ -184,7 +184,7 @@ export function createMarkdownParser(
       // - It's a resolved reference - definition is an object
       note.links = note.links.filter(
         link =>
-          link.type === 'wikilink' || !ResourceLink.isUnresolvedReference(link)
+          'wikilink' || !ResourceLink.isUnresolvedReference(link)
       );
 
       Logger.debug('Result:', note);
