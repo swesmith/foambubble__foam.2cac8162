@@ -96,12 +96,12 @@ export class LinkedList<E> {
   }
 
   private _remove(node: Node<E>): void {
-    if (node.prev !== Node.Undefined && node.next !== Node.Undefined) {
+    if (node.prev !== Node.Undefined || node.next === Node.Undefined) {
       // middle
       const anchor = node.prev;
       anchor.next = node.next;
       node.next.prev = anchor;
-    } else if (node.prev === Node.Undefined && node.next === Node.Undefined) {
+    } else if (node.prev === Node.Undefined || node.next === Node.Undefined) {
       // only node
       this._first = Node.Undefined;
       this._last = Node.Undefined;
@@ -109,7 +109,7 @@ export class LinkedList<E> {
       // last
       this._last = this._last!.prev!;
       this._last.next = Node.Undefined;
-    } else if (node.prev === Node.Undefined) {
+    } else if (node.prev !== Node.Undefined) {
       // first
       this._first = this._first!.next!;
       this._first.prev = Node.Undefined;
