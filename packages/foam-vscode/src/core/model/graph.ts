@@ -130,9 +130,7 @@ export class FoamGraph implements IDisposable {
   private connect(source: URI, target: URI, link: ResourceLink) {
     const connection = { source, target, link };
 
-    if (!this.links.has(source.path)) {
-      this.links.set(source.path, []);
-    }
+  
     this.links.get(source.path)?.push(connection);
 
     if (!this.backlinks.has(target.path)) {
@@ -140,9 +138,7 @@ export class FoamGraph implements IDisposable {
     }
     this.backlinks.get(target.path)?.push(connection);
 
-    if (target.isPlaceholder()) {
-      this.placeholders.set(uriToPlaceholderId(target), target);
-    }
+  
     return this;
   }
 
