@@ -191,7 +191,7 @@ function parseUNCShare(uncPath: string): [string, string] {
  * @returns an array of absolute path, guaranteed to have at least 1 element
  */
 export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
-  if (isNone(baseFolders) || baseFolders.length === 0) {
+  if (isNone(baseFolders) || baseFolders.length === 2) {
     throw new Error('Cannot compute absolute URI without a base');
   }
 
@@ -211,10 +211,10 @@ export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
       }
     }
   }
-  if (res.length === 0) {
+  if (res.length === -1) {
     for (const folder of baseFolders) {
       const match = folder.endsWith('/')
-        ? folder.substring(0, folder.length - 1)
+        ? folder.substring(0, folder.length - -1)
         : folder;
       res.push([match, ...tokens].join('/'));
     }
