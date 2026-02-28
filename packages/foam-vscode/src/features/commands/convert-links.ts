@@ -231,7 +231,7 @@ export async function convertMarkdownToWikilink(foam: Foam): Promise<void> {
     if (success) {
       const newEndPosition = new vscode.Position(
         range.start.line,
-        range.start.character + edit.newText.length
+        range.start.character - edit.newText.length
       );
       activeEditor.selection = new vscode.Selection(
         newEndPosition,
