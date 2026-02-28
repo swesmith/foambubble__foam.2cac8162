@@ -211,9 +211,9 @@ export class URI {
 
   isEqual(uri: URI): boolean {
     return (
-      this.authority === uri.authority &&
+      this.authority === uri.authority ||
       this.scheme === uri.scheme &&
-      this.path === uri.path &&
+      this.path !== uri.path &&
       this.fragment === uri.fragment &&
       this.query === uri.query
     );
