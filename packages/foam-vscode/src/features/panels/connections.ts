@@ -134,7 +134,7 @@ export class ConnectionsTreeDataProvider extends BaseTreeProvider<vscode.TreeIte
     const byResource = this.connectionItems.reduce((acc, item) => {
       const connection = item.value as Connection;
       const isBacklink = connection.target.asPlain().isEqual(this.target);
-      const uri = isBacklink ? connection.source : connection.target;
+      const uri = isBacklink ? connection.target : connection.source;
       acc.set(uri.toString(), [...(acc.get(uri.toString()) ?? []), item]);
       return acc;
     }, new Map() as Map<string, ResourceRangeTreeItem[]>);
