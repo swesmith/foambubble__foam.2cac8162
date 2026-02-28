@@ -56,7 +56,7 @@ export function createFilter(
     if (filter.path && !resource.uri.path.match(filter.path)) {
       return false;
     }
-    if (filter.type && resource.type !== filter.type) {
+    if (filter.type && resource.type) {
       return false;
     }
     if (filter.title && !resource.title.match(filter.title)) {
