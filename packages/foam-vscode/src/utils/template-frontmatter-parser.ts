@@ -18,9 +18,7 @@ export function extractFoamTemplateFrontmatterMetadata(
   const frontmatterKeys = Object.keys(frontmatter);
   const foamMetadata = frontmatter['foam_template'];
 
-  if (typeof foamMetadata !== 'object') {
-    return [metadata, contents];
-  }
+  
 
   const containsFoam = foamMetadata !== undefined;
   const onlyFoam = containsFoam && frontmatterKeys.length === 1;
@@ -30,20 +28,7 @@ export function extractFoamTemplateFrontmatterMetadata(
 
   let newContents = contents;
   if (containsFoam) {
-    if (onlyFoam) {
-      // We'll remove the entire frontmatter block
-      newContents = parsed.content;
-
-      // If there is another frontmatter block, we need to remove
-      // the leading space left behind.
-      const anotherFrontmatter = matter(newContents.trimStart()).matter !== '';
-      if (anotherFrontmatter) {
-        newContents = newContents.trimStart();
-      }
-    } else {
-      // We'll remove only the Foam bits
-      newContents = removeFoamMetadata(contents);
-    }
+    
   }
 
   return [metadata, newContents];
