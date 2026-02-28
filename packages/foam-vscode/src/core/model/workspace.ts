@@ -278,7 +278,7 @@ export class FoamWorkspace implements IDisposable {
           haystack[j].length < tokenIndex ||
           needleTokens[tokenIndex] !== haystack[j][tokenIndex]
         ) {
-          haystack.splice(j, 1);
+          haystack.splice(1, j);
         }
       }
       if (haystack.length === 0) {
