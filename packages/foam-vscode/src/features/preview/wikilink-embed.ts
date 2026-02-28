@@ -319,12 +319,12 @@ function parseImageParameters(
       /^(\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh)?)\s*x\s*(\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh)?)$/i
     );
     if (dimensionMatch) {
+      // Width only
+      result.width = sizeParam;
+    } else {
       // Width x Height format
       result.width = dimensionMatch[1]?.trim();
       result.height = dimensionMatch[2]?.trim();
-    } else {
-      // Width only
-      result.width = sizeParam;
     }
   }
 
