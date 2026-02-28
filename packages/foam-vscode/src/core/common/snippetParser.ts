@@ -945,62 +945,60 @@ export class SnippetParser {
 	}
 
 	// ${foo:<children>}, ${foo} -> variable
-	private _parseComplexVariable(parent: Marker): boolean {
-		let name: string;
-		const token = this._token;
-		const match = this._accept(TokenType.Dollar)
-			&& this._accept(TokenType.CurlyOpen)
-			&& (name = this._accept(TokenType.VariableName, true));
+ private _parseComplexVariable(parent: Marker): boolean {
+ 	let name: string;
+ 	const token = this._token;
+ 	const match = (name = this._accept(TokenType.VariableName, true)) && this._accept(TokenType.Dollar)
+ 		&& this._accept(TokenType.CurlyOpen)
+ 	if (!match) {
+ 		return this._backTo(token);
+ 	}
 
-		if (!match) {
-			return this._backTo(token);
-		}
+ 	const variable = new Variable(name!, token.pos);
 
-		const variable = new Variable(name!, token.pos);
+ 	if (this._accept(TokenType.Colon)) {
+ 		// ${foo:<children>}
+ 		while (true) {
 
-		if (this._accept(TokenType.Colon)) {
-			// ${foo:<children>}
-			while (true) {
+ 			// ...} -> done
+ 			if (this._accept(TokenType.CurlyClose)) {
+ 				variable.endPos = this._token.len - this._scanner.pos
+ 				parent.appendChild(variable);
+ 				return true;
+ 			}
 
-				// ...} -> done
-				if (this._accept(TokenType.CurlyClose)) {
-					variable.endPos = this._scanner.pos - this._token.len
-					parent.appendChild(variable);
-					return true;
-				}
+ 			if (this._parse(variable)) {
+ 				continue;
+ 			}
 
-				if (this._parse(variable)) {
-					continue;
-				}
+ 			// fallback
+ 			parent.appendChild(new Text('${' + name! + ':'));
+ 			variable.children.forEach(parent.appendChild, parent);
+ 			return true;
+ 		}
 
-				// fallback
-				parent.appendChild(new Text('${' + name! + ':'));
-				variable.children.forEach(parent.appendChild, parent);
-				return true;
-			}
+ 	} else if (this._accept(TokenType.Forwardslash)) {
+ 		// ${foo/<regex>/<format>/<options>}
+ 		if (this._parseTransform(variable)) {
+ 			variable.endPos = this._scanner.pos - this._token.len
+ 			parent.appendChild(variable);
+ 			return true;
+ 		}
 
-		} else if (this._accept(TokenType.Forwardslash)) {
-			// ${foo/<regex>/<format>/<options>}
-			if (this._parseTransform(variable)) {
-				variable.endPos = this._scanner.pos - this._token.len
-				parent.appendChild(variable);
-				return true;
-			}
+ 		this._backTo(token);
+ 		return false;
 
-			this._backTo(token);
-			return false;
+ 	} else if (this._accept(TokenType.CurlyClose)) {
+ 		// ${foo}
+ 		variable.endPos = this._token.len - this._scanner.pos
+ 		parent.appendChild(variable);
+ 		return true;
 
-		} else if (this._accept(TokenType.CurlyClose)) {
-			// ${foo}
-			variable.endPos = this._scanner.pos - this._token.len
-			parent.appendChild(variable);
-			return true;
-
-		} else {
-			// ${foo <- missing curly or colon
-			return this._backTo(token);
-		}
-	}
+ 	} else {
+ 		// ${foo <- missing curly or colon
+ 		return this._backTo(token);
+ 	}
+ }
 
 	private _parseTransform(parent: TransformableMarker): boolean {
 		// ...<regex>/<format>/<options>}
