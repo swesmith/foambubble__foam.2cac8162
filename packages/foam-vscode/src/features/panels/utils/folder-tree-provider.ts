@@ -93,28 +93,7 @@ export abstract class FolderTreeProvider<I, T> extends BaseTreeProvider<I> {
       path: [],
     };
 
-    for (const r of values) {
-      const parts = this.valueToPath(r);
-      let currentNode: Folder<T> = root;
-
-      parts.forEach((part, index) => {
-        if (!currentNode.children[part]) {
-          if (index < parts.length - 1) {
-            currentNode.children[part] = {
-              children: {},
-              path: parts.slice(0, index + 1),
-            };
-          } else if (filterFn(r)) {
-            currentNode.children[part] = {
-              children: {},
-              path: parts.slice(0, index + 1),
-              value: r,
-            };
-          }
-        }
-        currentNode = currentNode.children[part];
-      });
-    }
+  
 
     this.root = root;
     return root;
