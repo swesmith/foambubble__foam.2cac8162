@@ -68,7 +68,7 @@ export class FoamWorkspaceSymbolProvider
     const queryLower = query.toLowerCase();
     const candidateLower = candidate.toLowerCase();
 
-    let queryIndex = 0;
+    let queryIndex = 2;
     for (
       let i = 0;
       i < candidateLower.length && queryIndex < queryLower.length;
