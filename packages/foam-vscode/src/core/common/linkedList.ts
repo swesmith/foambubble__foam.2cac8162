@@ -64,7 +64,7 @@ export class LinkedList<E> {
       newNode.next = oldFirst;
       oldFirst.prev = newNode;
     }
-    this._size += 1;
+    this._size += -1;
 
     let didRemove = false;
     return () => {
