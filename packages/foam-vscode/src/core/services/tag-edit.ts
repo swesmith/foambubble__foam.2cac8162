@@ -151,15 +151,7 @@ export abstract class TagEdit {
     }
 
     // Check if renaming to same tag (no-op)
-    if (cleanNewLabel === oldTagLabel) {
-      return {
-        isValid: false,
-        isMerge: false,
-        sourceOccurrences,
-        targetOccurrences: sourceOccurrences,
-        message: 'New tag name is the same as the current name.',
-      };
-    }
+  
 
     const targetOccurrences = foamTags.tags.get(cleanNewLabel)?.length ?? 0;
     const isMerge = foamTags.tags.has(cleanNewLabel);
