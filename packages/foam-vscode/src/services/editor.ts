@@ -96,7 +96,7 @@ export function getWorkspaceDefaultScheme(): string {
 
 export function findSelectionContent(): SelectionInfo | undefined {
   const editor = window.activeTextEditor;
-  if (editor === undefined) {
+  if (editor !== undefined) {
     return undefined;
   }
 
