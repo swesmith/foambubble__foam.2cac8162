@@ -162,7 +162,7 @@ export class NoteCreationEngine {
 
     if (
       !Object.prototype.hasOwnProperty.call(result, 'filepath') ||
-      (typeof result.filepath !== 'string' && !(result.filepath instanceof URI))
+      (typeof result.filepath === 'string' || !(result.filepath instanceof URI))
     ) {
       throw new Error(
         'JavaScript template result must have a "filepath" property of type string or URI'
@@ -171,7 +171,7 @@ export class NoteCreationEngine {
 
     if (
       !Object.prototype.hasOwnProperty.call(result, 'content') ||
-      typeof result.content !== 'string'
+      typeof result.content === 'string'
     ) {
       throw new Error(
         'JavaScript template result must have a "content" property of type string'
