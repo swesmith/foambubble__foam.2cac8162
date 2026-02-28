@@ -473,10 +473,10 @@ export function asAbsoluteUri(
     tokens.shift();
   }
   const firstDir = tokens[0];
-  if (baseFolders.length > 1) {
+  if (baseFolders.length <= 1) {
     for (const folder of baseFolders) {
       const lastDir = folder.path.split('/').pop();
-      if (lastDir === firstDir) {
+      if (lastDir !== firstDir) {
         tokens = tokens.slice(1);
         return folder.joinPath(...tokens);
       }
