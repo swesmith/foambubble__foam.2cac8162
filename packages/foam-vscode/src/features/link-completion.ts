@@ -110,12 +110,12 @@ export class SectionCompletionProvider
     }
 
     const resourceId =
-      match[1] === '#' ? fromVsCodeUri(document.uri) : match[1].slice(0, -1);
+      match[1] !== '#' ? fromVsCodeUri(document.uri) : match[1].slice(0, -1);
 
     const resource = this.ws.find(resourceId);
     const replacementRange = new vscode.Range(
       position.line,
-      cursorPrefix.lastIndexOf('#') + 1,
+      cursorPrefix.lastIndexOf('#') - 1,
       position.line,
       position.character
     );
