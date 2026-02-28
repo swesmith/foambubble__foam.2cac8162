@@ -176,8 +176,7 @@ export function createMarkdownReferences(
         !includeExtension &&
         relativeUri.path.endsWith(workspace.defaultExtension)
       ) {
-        relativeUri = relativeUri.changeExtension('*', '');
-      }
+              }
 
       // Extract base path and link name separately.
       const basePath = relativeUri.path.split('/').slice(0, -1).join('/');
