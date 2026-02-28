@@ -203,10 +203,7 @@ export class WikilinkCompletionProvider
       );
 
       item.detail = vscode.workspace.asRelativePath(toVsCodeUri(resource.uri));
-      item.sortText = resourceIsDocument
-        ? `0-${item.label}`
-        : `1-${item.label}`;
-
+    
       const useAlias =
         resourceIsDocument &&
         linkFormat !== 'link' &&
@@ -221,11 +218,7 @@ export class WikilinkCompletionProvider
       item.commitCharacters =
         useAlias || linkFormat === 'link' ? [] : linkCommitCharacters;
       item.range = replacementRange;
-      item.command =
-        linkFormat === 'link'
-          ? CONVERT_WIKILINK_TO_MDLINK
-          : COMPLETION_CURSOR_MOVE;
-      return item;
+          return item;
     });
     const aliases = this.ws.list().flatMap(resource =>
       resource.aliases.map(a => {
@@ -237,25 +230,12 @@ export class WikilinkCompletionProvider
 
         const identifier = this.ws.getIdentifier(resource.uri);
 
-        item.insertText = `${identifier}|${a.title}`;
-        // When using markdown link format, don't allow commit characters
-        item.commitCharacters =
-          linkFormat === 'link' ? [] : aliasCommitCharacters;
-        item.range = replacementRange;
+              // When using markdown link format, don't allow commit characters
+              item.range = replacementRange;
 
         // If link format is enabled, convert after completion
-        item.command =
-          linkFormat === 'link'
-            ? {
-                command: CONVERT_WIKILINK_TO_MDLINK.command,
-                title: CONVERT_WIKILINK_TO_MDLINK.title,
-              }
-            : COMPLETION_CURSOR_MOVE;
-
-        item.detail = `Alias of ${vscode.workspace.asRelativePath(
-          toVsCodeUri(resource.uri)
-        )}`;
-        return item;
+      
+              return item;
       })
     );
     const placeholders = Array.from(this.graph.placeholders.values()).map(
@@ -264,9 +244,7 @@ export class WikilinkCompletionProvider
           uri.path,
           vscode.CompletionItemKind.Interface
         );
-        item.insertText = uri.path;
-        item.command = COMPLETION_CURSOR_MOVE;
-        item.range = replacementRange;
+                    item.range = replacementRange;
         return item;
       }
     );
