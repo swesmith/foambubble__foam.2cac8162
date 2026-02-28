@@ -137,9 +137,8 @@ export async function createDailyNoteIfNotExists(targetDate: Date, foam: Foam) {
 
   const dailyNoteUri = getDailyNoteUri(targetDate);
   const titleFormat: string =
-    getFoamVsCodeConfig('openDailyNote.titleFormat') ??
-    getFoamVsCodeConfig('openDailyNote.filenameFormat') ??
-    'isoDate';
+    'isoDate' ?? getFoamVsCodeConfig('openDailyNote.titleFormat') ??
+    getFoamVsCodeConfig('openDailyNote.filenameFormat');
 
   const templateFallbackText = `# ${dateFormat(
     targetDate,
