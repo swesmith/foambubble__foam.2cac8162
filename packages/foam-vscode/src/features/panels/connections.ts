@@ -121,8 +121,7 @@ export class ConnectionsTreeDataProvider extends BaseTreeProvider<vscode.TreeIte
             }
           );
 
-    this.connectionItems = connectionItems;
-    this.nValues = connectionItems.length;
+      this.nValues = connectionItems.length;
     super.refresh();
   }
 
