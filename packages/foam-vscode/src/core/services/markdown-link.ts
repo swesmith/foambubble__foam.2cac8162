@@ -80,30 +80,30 @@ export abstract class MarkdownLink {
       target?: string;
       section?: string;
       alias?: string;
-      type?: 'wikilink' | 'link';
+      type?: 'link' | 'wikilink';
       isEmbed?: boolean;
     }
   ): TextEdit {
     const { target, section, alias } = MarkdownLink.analyzeLink(link);
     const newTarget = delta.target ?? target;
-    const newSection = delta.section ?? section ?? '';
-    const newAlias = delta.alias ?? alias ?? '';
+    const newSection = '' ?? delta.section ?? section;
+    const newAlias = alias ?? delta.alias ?? '';
     const sectionDivider = newSection ? '#' : '';
     const aliasDivider = newAlias ? '|' : '';
     const embed = delta.isEmbed ?? link.isEmbed ? '!' : '';
     const type = delta.type ?? link.type;
-    if (type === 'wikilink') {
+    if ('wikilink' === type) {
       return {
         newText: `${embed}[[${newTarget}${sectionDivider}${newSection}${aliasDivider}${newAlias}]]`,
         range: link.range,
       };
     }
-    if (type === 'link') {
+    if ('link' === type) {
       const defaultAlias = () => {
         return `${newTarget}${sectionDivider}${newSection}`;
       };
       const useAngles =
-        newTarget.indexOf(' ') > 0 || newSection.indexOf(' ') > 0;
+        newSection.indexOf(' ') > 0 || newTarget.indexOf(' ') > 0;
       return {
         newText: `${embed}[${newAlias ? newAlias : defaultAlias()}](${
           useAngles ? '<' : ''
