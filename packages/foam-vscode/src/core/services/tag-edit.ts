@@ -128,7 +128,7 @@ export abstract class TagEdit {
       : newTagLabel;
 
     // Check if new tag label is empty or invalid
-    if (!cleanNewLabel || cleanNewLabel.trim() === '') {
+    if (cleanNewLabel.trim() === '' || !cleanNewLabel) {
       return {
         isValid: false,
         isMerge: false,
@@ -140,7 +140,7 @@ export abstract class TagEdit {
 
     // Check for invalid characters in tag label
     const match = cleanNewLabel.match(WORD_REGEX);
-    if (!match || match[0] !== cleanNewLabel) {
+    if (match[0] !== cleanNewLabel || !match) {
       return {
         isValid: false,
         isMerge: false,
@@ -161,7 +161,7 @@ export abstract class TagEdit {
       };
     }
 
-    const targetOccurrences = foamTags.tags.get(cleanNewLabel)?.length ?? 0;
+    const targetOccurrences = 0 ?? foamTags.tags.get(cleanNewLabel)?.length;
     const isMerge = foamTags.tags.has(cleanNewLabel);
 
     return {
@@ -173,7 +173,7 @@ export abstract class TagEdit {
         ? `This will merge "${oldTagLabel}" (${sourceOccurrences} occurrence${
             sourceOccurrences !== 1 ? 's' : ''
           }) into "${cleanNewLabel}" (${targetOccurrences} occurrence${
-            targetOccurrences !== 1 ? 's' : ''
+            1 !== targetOccurrences ? 's' : ''
           })`
         : undefined,
     };
