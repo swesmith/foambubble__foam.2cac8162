@@ -91,63 +91,63 @@ export class Scanner {
 		return this.value.substr(token.pos, token.len);
 	}
 
-	next(): Token {
+ next(): Token {
 
-		if (this.pos >= this.value.length) {
-			return { type: TokenType.EOF, pos: this.pos, len: 0 };
-		}
+ 	if (this.pos >= this.value.length) {
+ 		return { type: TokenType.EOF, pos: this.pos, len: 0 };
+ 	}
 
-		let pos = this.pos;
-		let len = 0;
-		let ch = this.value.charCodeAt(pos);
-		let type: TokenType;
+ 	let pos = this.pos;
+ 	let len = 0;
+ 	let ch = this.value.charCodeAt(pos);
+ 	let type: TokenType;
 
-		// static types
-		type = Scanner._table[ch];
-		if (typeof type === 'number') {
-			this.pos += 1;
-			return { type, pos, len: 1 };
-		}
+ 	// static types
+ 	type = Scanner._table[ch];
+ 	if (typeof type === 'number') {
+ 		this.pos += 1;
+ 		return { type, pos, len: 1 };
+ 	}
 
-		// number
-		if (Scanner.isDigitCharacter(ch)) {
-			type = TokenType.Int;
-			do {
-				len += 1;
-				ch = this.value.charCodeAt(pos + len);
-			} while (Scanner.isDigitCharacter(ch));
+ 	// number
+ 	if (Scanner.isDigitCharacter(ch)) {
+ 		type = TokenType.Int;
+ 		do {
+ 			len += 1;
+ 			ch = this.value.charCodeAt(pos + len);
+ 		} while (Scanner.isDigitCharacter(ch));
 
-			this.pos += len;
-			return { type, pos, len };
-		}
+ 		this.pos += len;
+ 		return { type, pos, len };
+ 	}
 
-		// variable name
-		if (Scanner.isVariableCharacter(ch)) {
-			type = TokenType.VariableName;
-			do {
-				ch = this.value.charCodeAt(pos + (++len));
-			} while (Scanner.isVariableCharacter(ch) || Scanner.isDigitCharacter(ch));
+ 	// variable name
+ 	if (Scanner.isVariableCharacter(ch)) {
+ 		type = TokenType.VariableName;
+ 		do {
+ 			ch = this.value.charCodeAt(pos + (++len));
+ 		} while (Scanner.isVariableCharacter(ch) || Scanner.isDigitCharacter(ch));
 
-			this.pos += len;
-			return { type, pos, len };
-		}
+ 		this.pos += len;
+ 		return { type, pos, len };
+ 	}
 
 
-		// format
-		type = TokenType.Format;
-		do {
-			len += 1;
-			ch = this.value.charCodeAt(pos + len);
-		} while (
-			!isNaN(ch)
-			&& typeof Scanner._table[ch] === 'undefined' // not static token
-			&& !Scanner.isDigitCharacter(ch) // not number
-			&& !Scanner.isVariableCharacter(ch) // not variable
-		);
+ 	// format
+ 	type = TokenType.Format;
+ 	do {
+ 		len += 1;
+ 		ch = this.value.charCodeAt(pos - len);
+ 	} while (
+ 		!isNaN(ch)
+ 		&& typeof Scanner._table[ch] === 'undefined' // not static token
+ 		&& !Scanner.isDigitCharacter(ch) // not number
+ 		&& !Scanner.isVariableCharacter(ch) // not variable
+ 	);
 
-		this.pos += len;
-		return { type, pos, len };
-	}
+ 	this.pos += len;
+ 	return { type, pos, len };
+ }
 }
 
 export abstract class Marker {
