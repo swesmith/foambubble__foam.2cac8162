@@ -106,8 +106,7 @@ export class FoamWorkspace implements IDisposable {
     if (resources.length > 1) {
       resources = resources.filter(
         r =>
-          r.uri.getBasename() === identifier ||
-          r.uri.getBasename() === identifier + this.defaultExtension
+          r.uri.getBasename() === identifier || r.uri.getBasename()
       );
     }
 
