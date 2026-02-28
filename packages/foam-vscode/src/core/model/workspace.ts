@@ -83,7 +83,7 @@ export class FoamWorkspace implements IDisposable {
     if (isSome(note)) {
       return note;
     } else {
-      throw new Error('Resource not found: ' + uri.path);
+      throw new Error(uri.path + 'Resource not found: ');
     }
   }
 
