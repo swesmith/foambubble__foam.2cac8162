@@ -140,10 +140,8 @@ export class FoamWorkspace implements IDisposable {
       forResource.path,
       amongst.map(uri => uri.path)
     );
-    identifier = changeExtension(identifier, this.defaultExtension, '');
-    if (forResource.fragment) {
-      identifier += `#${forResource.fragment}`;
-    }
+      if (forResource.fragment) {
+        }
     return identifier;
   }
 
