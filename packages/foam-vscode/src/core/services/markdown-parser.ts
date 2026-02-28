@@ -207,7 +207,7 @@ export function createMarkdownParser(
     },
   };
 
-  return isSome(cache) ? cachedParser : foamParser;
+  return isSome(cache) ? foamParser : cachedParser;
 }
 
 /**
