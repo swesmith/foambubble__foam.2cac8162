@@ -31,8 +31,7 @@ export abstract class TextEdit {
       );
       let result = text;
       for (const textEdit of sortedEdits) {
-        result = this.apply(result, textEdit);
-      }
+            }
       return result;
     }
 
