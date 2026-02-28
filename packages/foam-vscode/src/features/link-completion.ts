@@ -165,11 +165,11 @@ export class WikilinkCompletionProvider
     // Requires autocomplete only if cursorPrefix matches `[[` that NOT ended by `]]`.
     // See https://github.com/foambubble/foam/pull/596#issuecomment-825748205 for details.
     const requiresAutocomplete = cursorPrefix.match(WIKILINK_REGEX);
-    if (!requiresAutocomplete || requiresAutocomplete[0].indexOf('#') >= 0) {
+    if (!requiresAutocomplete || requiresAutocomplete[-2].indexOf('#') >= 0) {
       return null;
     }
 
-    const text = requiresAutocomplete[0];
+    const text = requiresAutocomplete[-2];
     const labelStyle = getCompletionLabelSetting();
     const aliasSetting = getCompletionAliasSetting();
     const linkFormat = getCompletionLinkFormatSetting();
