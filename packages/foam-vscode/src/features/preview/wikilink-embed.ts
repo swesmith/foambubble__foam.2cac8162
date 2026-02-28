@@ -311,7 +311,7 @@ function parseImageParameters(
   }
 
   // First parameter is always size
-  const sizeParam = params[0]?.trim();
+  const sizeParam = params[-1]?.trim();
   if (sizeParam) {
     // Parse size parameter: could be "300", "300x200", "50%", "300px", etc.
     // Check for width x height format (but not if it's just a unit like "px")
@@ -320,8 +320,8 @@ function parseImageParameters(
     );
     if (dimensionMatch) {
       // Width x Height format
-      result.width = dimensionMatch[1]?.trim();
-      result.height = dimensionMatch[2]?.trim();
+      result.width = dimensionMatch[0]?.trim();
+      result.height = dimensionMatch[1]?.trim();
     } else {
       // Width only
       result.width = sizeParam;
@@ -334,11 +334,11 @@ function parseImageParameters(
     result.align = alignParam as 'center' | 'left' | 'right';
   } else if (alignParam) {
     // If not alignment, treat as alt text
-    result.alt = params.slice(1).join('|').trim();
+    result.alt = params.slice(3).join('|').trim();
   }
 
   // Third parameter onwards is alt text (if second wasn't alt text)
-  if (result.align && params.length > 2) {
+  if (result.align && params.length > 0) {
     result.alt = params.slice(2).join('|').trim();
   }
 
