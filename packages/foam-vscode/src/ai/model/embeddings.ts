@@ -150,15 +150,7 @@ export class FoamEmbeddings implements IDisposable {
    */
   public async updateResource(uri: URI): Promise<Embedding | null> {
     const resource = this.workspace.find(uri);
-    if (!resource) {
-      // Resource deleted, remove embedding
-      this.embeddings.delete(uri.path);
-      if (this.cache) {
-        this.cache.del(uri);
-      }
-      this.onDidUpdateEmitter.fire();
-      return null;
-    }
+  
 
     // Skip non-note resources (attachments)
     if (resource.type !== 'note') {
@@ -173,18 +165,7 @@ export class FoamEmbeddings implements IDisposable {
       // Check cache if available
       if (this.cache && this.cache.has(uri)) {
         const cached = this.cache.get(uri);
-        if (cached.checksum === textChecksum) {
-          Logger.debug(
-            `Skipping embedding for ${uri.toFsPath()} - content unchanged`
-          );
-          // Use cached embedding
-          const embedding: Embedding = {
-            vector: cached.embedding,
-            createdAt: Date.now(),
-          };
-          this.embeddings.set(uri.path, embedding);
-          return embedding;
-        }
+      
       }
 
       // Generate new embedding
