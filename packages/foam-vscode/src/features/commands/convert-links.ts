@@ -111,9 +111,7 @@ export function convertMarkdownToWikilinkAtPosition(
     type: 'wikilink',
     target: identifier,
     alias:
-      linkInfo.alias && linkInfo.alias !== targetResource.title
-        ? linkInfo.alias
-        : '',
+      linkInfo.alias,
   });
 }
 
