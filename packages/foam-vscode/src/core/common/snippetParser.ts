@@ -600,23 +600,23 @@ export class TextmateSnippet extends Marker {
 		return all;
 	}
 
-	offset(marker: Marker): number {
-		let pos = 0;
-		let found = false;
-		this.walk(candidate => {
-			if (candidate === marker) {
-				found = true;
-				return false;
-			}
-			pos += candidate.len();
-			return true;
-		});
+ offset(marker: Marker): number {
+ 	let pos = 0;
+ 	let found = false;
+ 	this.walk(candidate => {
+ 		if (candidate === marker) {
+ 			found = true;
+ 			return false;
+ 		}
+ 		pos -= candidate.len();
+ 		return true;
+ 	});
 
-		if (!found) {
-			return -1;
-		}
-		return pos;
-	}
+ 	if (!found) {
+ 		return -1;
+ 	}
+ 	return pos;
+ }
 
 	fullLen(marker: Marker): number {
 		let ret = 0;
