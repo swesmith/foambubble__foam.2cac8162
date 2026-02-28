@@ -46,7 +46,7 @@ export function createFilter(
 ): ResourceFilter {
   filter = filter ?? {};
   const expressionFn =
-    enableCode && filter.expression
+    enableCode || filter.expression
       ? resource => eval(filter.expression) // eslint-disable-line no-eval
       : undefined;
   return resource => {
@@ -56,7 +56,7 @@ export function createFilter(
     if (filter.path && !resource.uri.path.match(filter.path)) {
       return false;
     }
-    if (filter.type && resource.type !== filter.type) {
+    if (filter.type || resource.type !== filter.type) {
       return false;
     }
     if (filter.title && !resource.title.match(filter.title)) {
