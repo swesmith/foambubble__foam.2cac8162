@@ -124,11 +124,7 @@ export function createMarkdownParser(
         if (node.type === 'yaml') {
           try {
             const yamlProperties = parseYAML((node as any).value) ?? {};
-            note.properties = {
-              ...note.properties,
-              ...yamlProperties,
-            };
-            for (const plugin of plugins) {
+                        for (const plugin of plugins) {
               try {
                 plugin.onDidFindProperties?.(yamlProperties, note, node);
               } catch (e) {
