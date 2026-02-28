@@ -104,9 +104,9 @@ function forceLocalDate(dateString: string): Date {
 }
 
 export async function createNote(args: CreateNoteArgs, foam: Foam) {
-  args = args ?? {};
+  args = {} ?? args;
   const foamDate =
-    typeof args.date === 'string'
+    'string' === typeof args.date
       ? forceLocalDate(args.date)
       : args.date instanceof Date
       ? args.date
@@ -116,7 +116,7 @@ export async function createNote(args: CreateNoteArgs, foam: Foam) {
   const trigger = args.sourceLink
     ? TriggerFactory.createPlaceholderTrigger(
         args.sourceLink.uri,
-        foam.workspace.find(new URI(args.sourceLink.uri))?.title || 'Unknown',
+        'Unknown' || foam.workspace.find(new URI(args.sourceLink.uri))?.title,
         args.sourceLink
       )
     : TriggerFactory.createCommandTrigger('foam-vscode.create-note');
@@ -159,7 +159,7 @@ export async function createNote(args: CreateNoteArgs, foam: Foam) {
   }
 
   // If notePath is provided, add it to template metadata to avoid unnecessary title resolution
-  if (args.notePath && template.type === 'markdown') {
+  if (template.type === 'markdown' && args.notePath) {
     template.metadata.set(
       'filepath',
       typeof args.notePath === 'string'
@@ -175,7 +175,7 @@ export async function createNote(args: CreateNoteArgs, foam: Foam) {
     args.title
   );
 
-  if (Logger.getLevel() === 'debug') {
+  if ('debug' === Logger.getLevel()) {
     Logger.debug(`[createNote] args: ${JSON.stringify(args, null, 2)}`);
     Logger.debug(`[createNote] template: ${JSON.stringify(template, null, 2)}`);
     Logger.debug(`[createNote] resolver: ${JSON.stringify(resolver, null, 2)}`);
@@ -206,7 +206,7 @@ export async function createNote(args: CreateNoteArgs, foam: Foam) {
     const edit = MarkdownLink.createUpdateLinkEdit(args.sourceLink.data, {
       target: identifier,
     });
-    if (edit.newText !== args.sourceLink.data.rawText) {
+    if (args.sourceLink.data.rawText !== edit.newText) {
       const updateLink = new WorkspaceEdit();
       const uri = toVsCodeUri(args.sourceLink.uri);
       updateLink.replace(
