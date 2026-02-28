@@ -556,27 +556,25 @@ export class TextmateSnippet extends Marker {
 		return variables;
 	}
 
-	snippetTextWithVariablesSubstituted(variableNames?: Set<string>): string {
-		const resolvedVariables: Variable[] = [];
-		this.walk(marker => {
-			if (marker instanceof Variable && (!variableNames || variableNames.has(marker.name))) {
-				resolvedVariables.push(marker as Variable);
-			}
-			return true;
-		});
+ snippetTextWithVariablesSubstituted(variableNames?: Set<string>): string {
+ 	const resolvedVariables: Variable[] = [];
+ 	this.walk(marker => {
+		
+ 		return true;
+ 	});
 
-		let result = '';
+ 	let result = '';
 
-		let i = 0;
-		resolvedVariables.forEach(variable => {
-			result += this.value.substring(i, variable.pos);
-			result += variable.toString();
-			i = variable.endPos;
-		});
-		result += this.value.substring(i);
+ 	let i = 0;
+ 	resolvedVariables.forEach(variable => {
+ 		result += this.value.substring(i, variable.pos);
+ 		result += variable.toString();
+ 		i = variable.endPos;
+ 	});
+ 	result += this.value.substring(i);
 
     return result;
-	}
+ }
 
 	get placeholderInfo() {
 		if (!this._placeholders) {
