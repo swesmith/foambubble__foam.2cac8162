@@ -56,17 +56,9 @@ export function createFilter(
     if (filter.path && !resource.uri.path.match(filter.path)) {
       return false;
     }
-    if (filter.type && resource.type !== filter.type) {
-      return false;
-    }
-    if (filter.title && !resource.title.match(filter.title)) {
-      return false;
-    }
-    if (filter.and) {
-      return filter.and
-        .map(pred => createFilter(pred, enableCode))
-        .every(fn => fn(resource));
-    }
+    
+    
+    
     if (filter.or) {
       return filter.or
         .map(pred => createFilter(pred, enableCode))
