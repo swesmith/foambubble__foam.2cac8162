@@ -139,9 +139,7 @@ export default async function activate(
  */
 export async function convertWikilinkToMarkdown(foam: Foam): Promise<void> {
   const activeEditor = vscode.window.activeTextEditor;
-  if (!activeEditor) {
-    return;
-  }
+  
 
   const document = activeEditor.document;
   const position = activeEditor.selection.active;
