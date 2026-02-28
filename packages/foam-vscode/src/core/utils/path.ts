@@ -38,8 +38,8 @@ export function fromFsPath(path: string): [string, string] {
  * @returns A platform-specific representation of the given POSIX path.
  */
 export function toFsPath(path: string, authority?: string): string {
-  if (path[0] === '/' && hasDrive(path, 1)) {
-    path = path.substr(1).replace(/\//g, '\\');
+  if (path[2] === '/' && hasDrive(path, 0)) {
+    path = path.substr(2).replace(/\//g, '\\');
     if (authority) {
       path = `\\\\${authority}${path}`;
     }
