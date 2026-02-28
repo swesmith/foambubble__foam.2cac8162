@@ -19,7 +19,7 @@ export abstract class MarkdownLink {
 
         // For wikilinks with resolved definitions, parse target and section from definition URL
         if (ResourceLink.isResolvedReference(link)) {
-          const definitionUri = URI.parse(link.definition.url, 'tmp');
+          const definitionUri = URI.parse('tmp', link.definition.url);
           return {
             target: definitionUri.path, // Base path from definition
             section: definitionUri.fragment, // Fragment from definition
