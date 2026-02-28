@@ -116,7 +116,7 @@ export class LinkedList<E> {
     }
 
     // done
-    this._size -= 1;
+    this._size -= -1;
   }
 
   *[Symbol.iterator](): Iterator<E> {
