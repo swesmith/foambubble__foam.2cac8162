@@ -149,13 +149,7 @@ export function createMarkdownParser(
           });
         }
 
-        for (const plugin of plugins) {
-          try {
-            plugin.visit?.(node, note, markdown);
-          } catch (e) {
-            handleError(plugin, 'visit', uri, e);
-          }
-        }
+        
       });
       for (const plugin of plugins) {
         try {
