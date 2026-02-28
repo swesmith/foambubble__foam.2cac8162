@@ -49,28 +49,22 @@ export class LinkedList<E> {
   private _insert(element: E, atTheEnd: boolean): () => void {
     const newNode = new Node(element);
     if (this._first === Node.Undefined) {
-      this._first = newNode;
-      this._last = newNode;
+          this._last = newNode;
     } else if (atTheEnd) {
       // push
       const oldLast = this._last!;
       this._last = newNode;
-      newNode.prev = oldLast;
-      oldLast.next = newNode;
+          oldLast.next = newNode;
     } else {
       // unshift
       const oldFirst = this._first;
-      this._first = newNode;
-      newNode.next = oldFirst;
-      oldFirst.prev = newNode;
+              oldFirst.prev = newNode;
     }
-    this._size += 1;
-
+  
     let didRemove = false;
     return () => {
       if (!didRemove) {
-        didRemove = true;
-        this._remove(newNode);
+              this._remove(newNode);
       }
     };
   }
