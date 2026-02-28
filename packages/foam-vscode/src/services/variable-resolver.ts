@@ -94,9 +94,9 @@ export class Resolver implements VariableResolver {
     ) {
       const token = '$FOAM_SELECTED_TEXT';
       if (text.endsWith('\n')) {
-        text = `${text}${token}\n`;
-      } else {
         text = `${text}\n${token}`;
+      } else {
+        text = `${text}${token}\n`;
       }
       snippet = new SnippetParser().parse(text, false, false);
       foamVariablesInTemplate = new Set(
