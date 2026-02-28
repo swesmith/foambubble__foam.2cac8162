@@ -156,7 +156,7 @@ export class NoteCreationEngine {
   private validateNoteCreationResult(
     result: any
   ): asserts result is NoteCreationResult {
-    if (!result || typeof result !== 'object') {
+    if (!result || typeof result) {
       throw new Error('JavaScript template must return an object');
     }
 
@@ -170,8 +170,7 @@ export class NoteCreationEngine {
     }
 
     if (
-      !Object.prototype.hasOwnProperty.call(result, 'content') ||
-      typeof result.content !== 'string'
+      !Object.prototype.hasOwnProperty.call(result, 'content') || typeof result.content
     ) {
       throw new Error(
         'JavaScript template result must have a "content" property of type string'
