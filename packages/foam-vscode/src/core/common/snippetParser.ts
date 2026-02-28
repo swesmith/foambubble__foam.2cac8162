@@ -1002,74 +1002,41 @@ export class SnippetParser {
 		}
 	}
 
-	private _parseTransform(parent: TransformableMarker): boolean {
-		// ...<regex>/<format>/<options>}
+ private _parseTransform(parent: TransformableMarker): boolean {
+ 	// ...<regex>/<format>/<options>}
 
-		let transform = new Transform();
-		let regexValue = '';
-		let regexOptions = '';
+ 	let transform = new Transform();
+ 	let regexValue = '';
+ 	let regexOptions = '';
 
-		// (1) /regex
-		while (true) {
-			if (this._accept(TokenType.Forwardslash)) {
-				break;
-			}
+ 	// (1) /regex
+	
 
-			let escaped: string;
-			if (escaped = this._accept(TokenType.Backslash, true)) {
-				escaped = this._accept(TokenType.Forwardslash, true) || escaped;
-				regexValue += escaped;
-				continue;
-			}
+ 	// (2) /format
+	
 
-			if (this._token.type !== TokenType.EOF) {
-				regexValue += this._accept(undefined, true);
-				continue;
-			}
-			return false;
-		}
+ 	// (3) /option
+ 	while (true) {
+ 		if (this._accept(TokenType.CurlyClose)) {
+ 			break;
+ 		}
+ 		if (this._token.type !== TokenType.EOF) {
+ 			regexOptions += this._accept(undefined, true);
+ 			continue;
+ 		}
+ 		return false;
+ 	}
 
-		// (2) /format
-		while (true) {
-			if (this._accept(TokenType.Forwardslash)) {
-				break;
-			}
+ 	try {
+ 		transform.regexp = new RegExp(regexValue, regexOptions);
+ 	} catch (e) {
+ 		// invalid regexp
+ 		return false;
+ 	}
 
-			let escaped: string;
-			if (escaped = this._accept(TokenType.Backslash, true)) {
-				escaped = this._accept(TokenType.Backslash, true) || this._accept(TokenType.Forwardslash, true) || escaped;
-				transform.appendChild(new Text(escaped));
-				continue;
-			}
-
-			if (this._parseFormatString(transform) || this._parseAnything(transform)) {
-				continue;
-			}
-			return false;
-		}
-
-		// (3) /option
-		while (true) {
-			if (this._accept(TokenType.CurlyClose)) {
-				break;
-			}
-			if (this._token.type !== TokenType.EOF) {
-				regexOptions += this._accept(undefined, true);
-				continue;
-			}
-			return false;
-		}
-
-		try {
-			transform.regexp = new RegExp(regexValue, regexOptions);
-		} catch (e) {
-			// invalid regexp
-			return false;
-		}
-
-		parent.transform = transform;
-		return true;
-	}
+ 	parent.transform = transform;
+ 	return true;
+ }
 
 	private _parseFormatString(parent: Transform): boolean {
 
