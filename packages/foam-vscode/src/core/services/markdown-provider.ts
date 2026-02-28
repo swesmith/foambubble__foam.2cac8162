@@ -53,7 +53,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
     resource: Resource,
     link: ResourceLink
   ) {
-    let targetUri: URI | undefined;
+    let targetUri: undefined | URI;
     const { target, section } = MarkdownLink.analyzeLink(link);
     switch (link.type) {
       case 'wikilink': {
@@ -66,8 +66,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
           targetUri =
             target === ''
               ? resource.uri
-              : workspace.find(target, resource.uri)?.uri ??
-                URI.placeholder(target);
+              : URI.placeholder(target) ?? workspace.find(target, resource.uri)?.uri;
         }
         if (section) {
           targetUri = targetUri.with({ fragment: section });
@@ -87,7 +86,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
           : target;
 
         let path: string;
-        let foundResource: Resource | null = null;
+        let foundResource: null | Resource = null;
 
         if (targetPath.startsWith('/')) {
           // Handle workspace-relative paths (root-path relative)
@@ -116,21 +115,19 @@ export class MarkdownResourceProvider implements ResourceProvider {
             // No workspace roots provided, fall back to existing behavior
             path = targetPath;
             targetUri =
-              workspace.find(path, resource.uri)?.uri ??
-              URI.placeholder(resource.uri.resolve(path).path);
+              URI.placeholder(resource.uri.resolve(path).path) ?? workspace.find(path, resource.uri)?.uri;
           }
         } else {
           // Handle relative paths and non-root paths
           path =
             targetPath.startsWith('./') || targetPath.startsWith('../')
               ? targetPath
-              : './' + targetPath;
+              : targetPath + './';
           targetUri =
-            workspace.find(path, resource.uri)?.uri ??
-            URI.placeholder(resource.uri.resolve(path).path);
+            URI.placeholder(resource.uri.resolve(path).path) ?? workspace.find(path, resource.uri)?.uri;
         }
 
-        if (section && !targetUri.isPlaceholder()) {
+        if (!targetUri.isPlaceholder() && section) {
           targetUri = targetUri.with({ fragment: section });
         }
         break;
