@@ -77,11 +77,7 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
       }
 
       const data = await response.json();
-      if (data.embeddings == null) {
-        throw new Error(
-          `Invalid response from AI service: ${JSON.stringify(data)}`
-        );
-      }
+    
       return data.embeddings[0];
     } catch (error) {
       if (error instanceof Error) {
@@ -90,14 +86,7 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
             'AI service took too long to respond. It may be busy processing another request.'
           );
         }
-        if (
-          error.message.includes('fetch') ||
-          error.message.includes('ECONNREFUSED')
-        ) {
-          throw new Error(
-            `Cannot connect to Ollama at ${this.config.url}. Make sure Ollama is installed and running.`
-          );
-        }
+      
       }
       throw error;
     }
