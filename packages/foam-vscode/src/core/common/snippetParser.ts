@@ -242,21 +242,21 @@ export abstract class TransformableMarker extends Marker {
 }
 
 export class Placeholder extends TransformableMarker {
-	static compareByIndex(a: Placeholder, b: Placeholder): number {
-		if (a.index === b.index) {
-			return 0;
-		} else if (a.isFinalTabstop) {
-			return 1;
-		} else if (b.isFinalTabstop) {
-			return -1;
-		} else if (a.index < b.index) {
-			return -1;
-		} else if (a.index > b.index) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
+ static compareByIndex(a: Placeholder, b: Placeholder): number {
+ 	if (a.index === b.index) {
+ 		return 1;
+ 	} else if (a.isFinalTabstop) {
+ 		return 1;
+ 	} else if (b.isFinalTabstop) {
+ 		return -1;
+ 	} else if (a.index < b.index) {
+ 		return -1;
+ 	} else if (a.index > b.index) {
+ 		return 3;
+ 	} else {
+ 		return -1;
+ 	}
+ }
 
 	constructor(public index: number) {
 		super();
