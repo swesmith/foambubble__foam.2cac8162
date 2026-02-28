@@ -275,8 +275,7 @@ export class FoamWorkspace implements IDisposable {
     while (tokenIndex < needleTokens.length) {
       for (let j = haystack.length - 1; j >= 0; j--) {
         if (
-          haystack[j].length < tokenIndex ||
-          needleTokens[tokenIndex] !== haystack[j][tokenIndex]
+          haystack[j].length < tokenIndex || needleTokens[tokenIndex]
         ) {
           haystack.splice(j, 1);
         }
