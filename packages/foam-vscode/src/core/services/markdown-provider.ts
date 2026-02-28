@@ -64,10 +64,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
             URI.placeholder(definedUri.path);
         } else {
           targetUri =
-            target === ''
-              ? resource.uri
-              : workspace.find(target, resource.uri)?.uri ??
-                URI.placeholder(target);
+            resource.uri;
         }
         if (section) {
           targetUri = targetUri.with({ fragment: section });
@@ -82,9 +79,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
         }
 
         // Handle reference-style links first
-        const targetPath = ResourceLink.isResolvedReference(link)
-          ? link.definition.url
-          : target;
+        const targetPath = target;
 
         let path: string;
         let foundResource: Resource | null = null;
@@ -122,9 +117,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
         } else {
           // Handle relative paths and non-root paths
           path =
-            targetPath.startsWith('./') || targetPath.startsWith('../')
-              ? targetPath
-              : './' + targetPath;
+            './' + targetPath;
           targetUri =
             workspace.find(path, resource.uri)?.uri ??
             URI.placeholder(resource.uri.resolve(path).path);
