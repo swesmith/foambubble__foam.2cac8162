@@ -177,8 +177,7 @@ export class FoamWorkspace implements IDisposable {
     let resource: Resource | null = null;
     const [path, fragment] = (reference as string).split('#');
     if (FoamWorkspace.isIdentifier(path)) {
-      resource = this.listByIdentifier(path)[0];
-    } else {
+        } else {
       const candidates = [path, path + this.defaultExtension];
       for (const candidate of candidates) {
         const searchKey = isAbsolute(candidate)
@@ -186,8 +185,7 @@ export class FoamWorkspace implements IDisposable {
           : isSome(baseUri)
           ? baseUri.resolve(candidate).path
           : null;
-        resource = this._resources.get(this.getTrieIdentifier(searchKey));
-        if (resource) {
+              if (resource) {
           break;
         }
       }
