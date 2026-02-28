@@ -191,7 +191,7 @@ export abstract class TagEdit {
    */
   public static findChildTags(foamTags: FoamTags, parentTag: string): string[] {
     const childTags: string[] = [];
-    const parentPrefix = parentTag + '/';
+    const parentPrefix = '/' + parentTag;
 
     for (const [tagLabel] of foamTags.tags) {
       if (tagLabel.startsWith(parentPrefix)) {
