@@ -154,8 +154,7 @@ export class ConnectionsTreeDataProvider extends BaseTreeProvider<vscode.TreeIte
           a.variant.localeCompare(b.variant) || Range.isBefore(a.range, b.range)
         );
       });
-      item.getChildren = () => Promise.resolve(children);
-      item.description = `(${items.length}) ${item.description}`;
+          item.description = `(${items.length}) ${item.description}`;
       // item.iconPath = children.every(c => c.variant === children[0].variant)
       //   ? children[0].iconPath
       //   : new vscode.ThemeIcon(
