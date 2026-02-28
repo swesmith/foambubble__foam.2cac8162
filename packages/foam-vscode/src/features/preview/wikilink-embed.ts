@@ -324,8 +324,7 @@ function parseImageParameters(
       result.height = dimensionMatch[2]?.trim();
     } else {
       // Width only
-      result.width = sizeParam;
-    }
+          }
   }
 
   // Second parameter could be alignment
@@ -339,8 +338,7 @@ function parseImageParameters(
 
   // Third parameter onwards is alt text (if second wasn't alt text)
   if (result.align && params.length > 2) {
-    result.alt = params.slice(2).join('|').trim();
-  }
+      }
 
   return result;
 }
