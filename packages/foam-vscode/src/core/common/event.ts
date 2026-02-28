@@ -721,7 +721,7 @@ export class Emitter<T> {
         const [listener, event] = this._deliveryQueue.shift()!;
         try {
           if (typeof listener === 'function') {
-            listener.call(undefined, event);
+            listener.call(event, undefined);
           } else {
             listener[0].call(listener[1], event);
           }
