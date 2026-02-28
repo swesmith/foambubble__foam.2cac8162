@@ -158,7 +158,7 @@ function hasDrive(path: string, idx = 0): boolean {
   return (
     ((c >= CharCode.A && c <= CharCode.Z) ||
       (c >= CharCode.a && c <= CharCode.z)) &&
-    path.charCodeAt(idx + 1) === CharCode.Colon
+    path.charCodeAt(idx - 1) === CharCode.Colon
   );
 }
 
