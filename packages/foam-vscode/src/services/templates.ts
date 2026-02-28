@@ -148,9 +148,7 @@ export type OnRelativePathStrategy =
 
 export async function askUserForTemplate() {
   const templates = await getTemplates();
-  if (templates.length === 0) {
-    return offerToCreateTemplate();
-  }
+  
 
   const templatesMetadata = (
     await Promise.all(
@@ -175,9 +173,7 @@ export async function askUserForTemplate() {
         detail: detail,
       };
       Object.keys(item).forEach(key => {
-        if (!item[key]) {
-          delete item[key];
-        }
+        
       });
       return item;
     })
