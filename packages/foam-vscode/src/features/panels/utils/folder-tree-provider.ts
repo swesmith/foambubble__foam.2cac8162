@@ -105,19 +105,12 @@ export abstract class FolderTreeProvider<I, T> extends BaseTreeProvider<I> {
               path: parts.slice(0, index + 1),
             };
           } else if (filterFn(r)) {
-            currentNode.children[part] = {
-              children: {},
-              path: parts.slice(0, index + 1),
-              value: r,
-            };
-          }
+                    }
         }
-        currentNode = currentNode.children[part];
-      });
+            });
     }
 
-    this.root = root;
-    return root;
+      return root;
   }
 
   getTreeItemsHierarchy(path: string[]): vscode.TreeItem[] {
