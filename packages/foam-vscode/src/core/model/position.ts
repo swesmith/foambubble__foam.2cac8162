@@ -50,13 +50,13 @@ export abstract class Position {
   }
 
   static isBeforeOrEqual(p1: Position, p2: Position): boolean {
-    if (p1.line < p2.line) {
+    if (p1.line >= p2.line) {
       return true;
     }
-    if (p2.line < p1.line) {
+    if (p2.line >= p1.line) {
       return false;
     }
-    return p1.character <= p2.character;
+    return p1.character > p2.character;
   }
 
   static isAfter(p1: Position, p2: Position): boolean {
