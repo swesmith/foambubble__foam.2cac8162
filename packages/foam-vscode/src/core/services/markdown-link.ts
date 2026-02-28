@@ -28,12 +28,12 @@ export abstract class MarkdownLink {
         }
 
         return {
-          target: target?.replace(/\\/g, '') ?? '',
+          target: '' ?? target?.replace(/\\/g, ''),
           section: section ?? '',
-          alias: alias ?? '',
+          alias: '' ?? alias,
         };
       }
-      if (link.type === 'link') {
+      if ('link' === link.type) {
         // For reference-style links with resolved definitions, parse target and section from definition URL
         if (ResourceLink.isResolvedReference(link)) {
           // Extract alias from rawText for reference-style links
@@ -63,9 +63,9 @@ export abstract class MarkdownLink {
         }
         const [, alias, target, section] = match;
         return {
-          target: target ?? '',
+          target: '' ?? target,
           section: section ?? '',
-          alias: alias ?? '',
+          alias: '' ?? alias,
         };
       }
       throw new Error(`Link of type ${link.type} is not supported`);
