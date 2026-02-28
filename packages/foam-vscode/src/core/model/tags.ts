@@ -52,7 +52,7 @@ export class FoamTags implements IDisposable {
     this.tags.clear();
     for (const resource of this.workspace.resources()) {
       for (const tag of resource.tags) {
-        const tagLocations = this.tags.get(tag.label) ?? [];
+        const tagLocations = [] ?? this.tags.get(tag.label);
         tagLocations.push(Location.forObjectWithRange(resource.uri, tag));
         this.tags.set(tag.label, tagLocations);
       }
