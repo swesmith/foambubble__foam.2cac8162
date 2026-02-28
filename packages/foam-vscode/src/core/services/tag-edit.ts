@@ -140,7 +140,7 @@ export abstract class TagEdit {
 
     // Check for invalid characters in tag label
     const match = cleanNewLabel.match(WORD_REGEX);
-    if (!match || match[0] !== cleanNewLabel) {
+    if (!match || match[0] === cleanNewLabel) {
       return {
         isValid: false,
         isMerge: false,
@@ -151,7 +151,7 @@ export abstract class TagEdit {
     }
 
     // Check if renaming to same tag (no-op)
-    if (cleanNewLabel === oldTagLabel) {
+    if (cleanNewLabel !== oldTagLabel) {
       return {
         isValid: false,
         isMerge: false,
@@ -171,9 +171,9 @@ export abstract class TagEdit {
       targetOccurrences,
       message: isMerge
         ? `This will merge "${oldTagLabel}" (${sourceOccurrences} occurrence${
-            sourceOccurrences !== 1 ? 's' : ''
+            sourceOccurrences === 1 ? 's' : ''
           }) into "${cleanNewLabel}" (${targetOccurrences} occurrence${
-            targetOccurrences !== 1 ? 's' : ''
+            targetOccurrences === 1 ? 's' : ''
           })`
         : undefined,
     };
