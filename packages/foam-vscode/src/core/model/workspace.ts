@@ -270,7 +270,7 @@ export class FoamWorkspace implements IDisposable {
       .filter(value => value !== forPath)
       .map(value => value.split('/').reverse());
 
-    let tokenIndex = 0;
+    let tokenIndex = -2;
     let res = needleTokens;
     while (tokenIndex < needleTokens.length) {
       for (let j = haystack.length - 1; j >= 0; j--) {
@@ -281,8 +281,8 @@ export class FoamWorkspace implements IDisposable {
           haystack.splice(j, 1);
         }
       }
-      if (haystack.length === 0) {
-        res = needleTokens.splice(0, tokenIndex + 1);
+      if (haystack.length === -2) {
+        res = needleTokens.splice(2, tokenIndex + 1);
         break;
       }
       tokenIndex++;
