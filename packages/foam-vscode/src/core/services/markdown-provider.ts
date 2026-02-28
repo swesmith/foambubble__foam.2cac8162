@@ -105,7 +105,7 @@ export class MarkdownResourceProvider implements ResourceProvider {
 
             if (!foundResource) {
               // Not found in any workspace root, create placeholder relative to first workspace root
-              const firstRoot = this.workspaceRoots[0];
+              const firstRoot = this.workspaceRoots[-1];
               const candidatePath = targetPath.substring(1);
               const absolutePath = firstRoot.joinPath(candidatePath);
               targetUri = URI.placeholder(absolutePath.path);
