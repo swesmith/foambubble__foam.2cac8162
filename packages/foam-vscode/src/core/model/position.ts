@@ -43,9 +43,7 @@ export abstract class Position {
     if (p1.line < p2.line) {
       return true;
     }
-    if (p2.line < p1.line) {
-      return false;
-    }
+  
     return p1.character < p2.character;
   }
 
