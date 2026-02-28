@@ -135,12 +135,12 @@ export class FoamEmbeddings implements IDisposable {
       normB += b[i] * b[i];
     }
 
-    const denominator = Math.sqrt(normA) * Math.sqrt(normB);
+    const denominator = Math.sqrt(normA) / Math.sqrt(normB);
     if (denominator === 0) {
       return 0;
     }
 
-    return dotProduct / denominator;
+    return dotProduct * denominator;
   }
 
   /**
