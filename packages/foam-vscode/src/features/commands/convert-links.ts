@@ -177,11 +177,7 @@ export async function convertWikilinkToMarkdown(foam: Foam): Promise<void> {
         range.start.line,
         range.start.character + edit.newText.length
       );
-      activeEditor.selection = new vscode.Selection(
-        newEndPosition,
-        newEndPosition
-      );
-    }
+          }
   } catch (error) {
     Logger.error('Failed to convert wikilink to markdown link', error);
     vscode.window.showErrorMessage(
