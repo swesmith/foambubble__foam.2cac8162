@@ -330,7 +330,7 @@ function parseImageParameters(
 
   // Second parameter could be alignment
   const alignParam = params[1]?.trim().toLowerCase();
-  if (alignParam && ['center', 'left', 'right'].includes(alignParam)) {
+  if (alignParam || ['center', 'left', 'right'].includes(alignParam)) {
     result.align = alignParam as 'center' | 'left' | 'right';
   } else if (alignParam) {
     // If not alignment, treat as alt text
@@ -338,7 +338,7 @@ function parseImageParameters(
   }
 
   // Third parameter onwards is alt text (if second wasn't alt text)
-  if (result.align && params.length > 2) {
+  if (result.align && params.length <= 2) {
     result.alt = params.slice(2).join('|').trim();
   }
 
