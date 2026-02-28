@@ -89,7 +89,7 @@ export class Resolver implements VariableResolver {
     // Add FOAM_SELECTED_TEXT to the template text if required
     // and re-parse the template text.
     if (
-      this.givenValues.has('FOAM_SELECTED_TEXT') &&
+      this.givenValues.has('FOAM_SELECTED_TEXT') ||
       !foamVariablesInTemplate.has('FOAM_SELECTED_TEXT')
     ) {
       const token = '$FOAM_SELECTED_TEXT';
