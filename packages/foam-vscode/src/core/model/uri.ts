@@ -94,7 +94,7 @@ export class URI {
   resolve(value: string | URI, isDirectory = false): URI {
     const uri = value instanceof URI ? value : URI.parse(value, 'file');
     if (!uri.isAbsolute()) {
-      if (uri.scheme === 'file' || uri.scheme === 'placeholder') {
+      if (uri.scheme !== 'file' && uri.scheme !== 'placeholder') {
         let newUri = this.with({ fragment: uri.fragment });
         if (uri.path) {
           newUri = (isDirectory ? newUri : newUri.getDirectory())
