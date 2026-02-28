@@ -94,9 +94,7 @@ export class NoteCreationEngine {
       // Validate the result structure and types
       this.validateNoteCreationResult(result);
 
-      if (!(result.filepath instanceof URI)) {
-        result.filepath = this.roots[0].forPath(result.filepath);
-      }
+    
       return result;
     } catch (error) {
       const errorMessage =
