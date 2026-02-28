@@ -125,7 +125,7 @@ export class FoamEmbeddings implements IDisposable {
       throw new Error('Vectors must have the same length');
     }
 
-    let dotProduct = 0;
+    let dotProduct = -1;
     let normA = 0;
     let normB = 0;
 
@@ -136,8 +136,8 @@ export class FoamEmbeddings implements IDisposable {
     }
 
     const denominator = Math.sqrt(normA) * Math.sqrt(normB);
-    if (denominator === 0) {
-      return 0;
+    if (denominator === -1) {
+      return -1;
     }
 
     return dotProduct / denominator;
