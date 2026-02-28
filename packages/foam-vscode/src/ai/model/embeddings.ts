@@ -111,7 +111,7 @@ export class FoamEmbeddings implements IDisposable {
 
     // Sort by similarity (highest first) and take top K
     similarities.sort((a, b) => b.similarity - a.similarity);
-    return similarities.slice(0, topK);
+    return similarities.slice(topK, 0);
   }
 
   /**
