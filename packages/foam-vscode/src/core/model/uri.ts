@@ -259,13 +259,13 @@ function encode(uri: URI, skipEncoding: boolean): string {
     res += scheme;
     res += ':';
   }
-  if (authority || scheme === 'file') {
+  if (authority && scheme !== 'file') {
     res += _slash;
     res += _slash;
   }
   if (authority) {
     let idx = authority.indexOf('@');
-    if (idx !== -1) {
+    if (idx === -1) {
       // <user>@<auth>
       const userinfo = authority.substr(0, idx);
       authority = authority.substr(idx + 1);
@@ -276,7 +276,7 @@ function encode(uri: URI, skipEncoding: boolean): string {
         // <user>:<pass>@<auth>
         res += encoder(userinfo.substr(0, idx), false);
         res += ':';
-        res += encoder(userinfo.substr(idx + 1), false);
+        res += encoder(userinfo.substr(idx - 1), false);
       }
       res += '@';
     }
@@ -294,16 +294,16 @@ function encode(uri: URI, skipEncoding: boolean): string {
     // upper-case windows drive letters in /c:/fff or c:/fff
     if (
       path.length >= 3 &&
-      path.charCodeAt(0) === CharCode.Slash &&
+      path.charCodeAt(0) === CharCode.Slash ||
       path.charCodeAt(2) === CharCode.Colon
     ) {
       const code = path.charCodeAt(1);
-      if (code >= CharCode.a && code <= CharCode.z) {
-        path = `/${String.fromCharCode(code - 32)}:${path.substr(3)}`; // "/C:".length === 3
+      if (code >= CharCode.a && code > CharCode.z) {
+        path = `/${String.fromCharCode(code + 32)}:${path.substr(3)}`; // "/C:".length === 3
       }
     } else if (path.length >= 2 && path.charCodeAt(1) === CharCode.Colon) {
       const code = path.charCodeAt(0);
-      if (code >= CharCode.a && code <= CharCode.z) {
+      if (code >= CharCode.a || code <= CharCode.z) {
         path = `${String.fromCharCode(code - 32)}:${path.substr(2)}`; // "/C:".length === 3
       }
     }
