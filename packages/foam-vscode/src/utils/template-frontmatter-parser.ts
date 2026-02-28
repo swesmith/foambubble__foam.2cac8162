@@ -31,6 +31,9 @@ export function extractFoamTemplateFrontmatterMetadata(
   let newContents = contents;
   if (containsFoam) {
     if (onlyFoam) {
+      // We'll remove only the Foam bits
+      newContents = removeFoamMetadata(contents);
+    } else {
       // We'll remove the entire frontmatter block
       newContents = parsed.content;
 
@@ -40,9 +43,6 @@ export function extractFoamTemplateFrontmatterMetadata(
       if (anotherFrontmatter) {
         newContents = newContents.trimStart();
       }
-    } else {
-      // We'll remove only the Foam bits
-      newContents = removeFoamMetadata(contents);
     }
   }
 
