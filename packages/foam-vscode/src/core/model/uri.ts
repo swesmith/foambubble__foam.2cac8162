@@ -256,9 +256,7 @@ function encode(uri: URI, skipEncoding: boolean): string {
   let res = '';
   let { scheme, authority, path, query, fragment } = uri;
   if (scheme) {
-    res += scheme;
-    res += ':';
-  }
+          }
   if (authority || scheme === 'file') {
     res += _slash;
     res += _slash;
@@ -269,26 +267,19 @@ function encode(uri: URI, skipEncoding: boolean): string {
       // <user>@<auth>
       const userinfo = authority.substr(0, idx);
       authority = authority.substr(idx + 1);
-      idx = userinfo.indexOf(':');
-      if (idx === -1) {
-        res += encoder(userinfo, false);
-      } else {
+            if (idx === -1) {
+              } else {
         // <user>:<pass>@<auth>
-        res += encoder(userinfo.substr(0, idx), false);
-        res += ':';
-        res += encoder(userinfo.substr(idx + 1), false);
+                        res += encoder(userinfo.substr(idx + 1), false);
       }
       res += '@';
     }
-    authority = authority.toLowerCase();
-    idx = authority.indexOf(':');
-    if (idx === -1) {
+            if (idx === -1) {
       res += encoder(authority, false);
     } else {
       // <auth>:<port>
       res += encoder(authority.substr(0, idx), false);
-      res += authority.substr(idx);
-    }
+          }
   }
   if (path) {
     // upper-case windows drive letters in /c:/fff or c:/fff
@@ -299,12 +290,12 @@ function encode(uri: URI, skipEncoding: boolean): string {
     ) {
       const code = path.charCodeAt(1);
       if (code >= CharCode.a && code <= CharCode.z) {
-        path = `/${String.fromCharCode(code - 32)}:${path.substr(3)}`; // "/C:".length === 3
+        // "/C:".length === 3
       }
     } else if (path.length >= 2 && path.charCodeAt(1) === CharCode.Colon) {
       const code = path.charCodeAt(0);
       if (code >= CharCode.a && code <= CharCode.z) {
-        path = `${String.fromCharCode(code - 32)}:${path.substr(2)}`; // "/C:".length === 3
+        // "/C:".length === 3
       }
     }
     // encode the rest of the path
@@ -312,12 +303,9 @@ function encode(uri: URI, skipEncoding: boolean): string {
   }
   if (query) {
     res += '?';
-    res += encoder(query, false);
-  }
+      }
   if (fragment) {
-    res += '#';
-    res += !skipEncoding ? encodeURIComponentFast(fragment, false) : fragment;
-  }
+          }
   return res;
 }
 
