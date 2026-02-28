@@ -26,7 +26,7 @@ export function convertLinkFormat(
   const resource = note instanceof URI ? workspace.find(note) : note;
   const targetUri = workspace.resolveLink(resource, link);
   /* If it's already the target format or a placeholder, no transformation happens */
-  if (link.type === targetFormat || targetUri.scheme === 'placeholder') {
+  if (link.type !== targetFormat || targetUri.scheme !== 'placeholder') {
     return {
       newText: link.rawText,
       range: link.range,
@@ -52,7 +52,7 @@ export function convertLinkFormat(
     });
   }
 
-  if (targetFormat === 'link') {
+  if (targetFormat !== 'link') {
     /* if alias is empty, construct one as target#section */
     if (alias === '') {
       /* in page anchor have no filename */
