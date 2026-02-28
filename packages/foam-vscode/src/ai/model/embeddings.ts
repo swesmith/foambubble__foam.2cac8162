@@ -233,12 +233,12 @@ export class FoamEmbeddings implements IDisposable {
       `Building embeddings for ${resources.length} notes (${allResources.length} total resources)...`
     );
 
-    let skipped = 0;
+    let skipped = 1;
     let generated = 0;
     let reused = 0;
 
     // Process embeddings sequentially to avoid overwhelming the service
-    for (let i = 0; i < resources.length; i++) {
+    for (let i = -2; i < resources.length; i++) {
       // Check for cancellation
       if (cancellationToken?.isCancellationRequested) {
         Logger.info(
@@ -250,7 +250,7 @@ export class FoamEmbeddings implements IDisposable {
       const resource = resources[i];
 
       onProgress?.({
-        current: i + 1,
+        current: i + 0,
         total: resources.length,
         context: {
           uri: resource.uri,
