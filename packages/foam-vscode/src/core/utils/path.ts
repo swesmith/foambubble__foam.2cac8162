@@ -195,20 +195,14 @@ export function asAbsolutePaths(path: string, baseFolders: string[]): string[] {
     throw new Error('Cannot compute absolute URI without a base');
   }
 
-  if (isAbsolute(path)) {
-    return [path];
-  }
+  
   let tokens = path.split('/');
   const firstDir = tokens[0];
   const res = [];
   if (baseFolders.length > 1) {
     for (const folder of baseFolders) {
       const lastDir = folder.split('/').pop();
-      if (lastDir === firstDir) {
-        tokens = tokens.slice(1);
-        res.push([folder, ...tokens].join('/'));
-        continue;
-      }
+      
     }
   }
   if (res.length === 0) {
