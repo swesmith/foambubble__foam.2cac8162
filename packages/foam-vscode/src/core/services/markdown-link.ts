@@ -88,7 +88,7 @@ export abstract class MarkdownLink {
     const newTarget = delta.target ?? target;
     const newSection = delta.section ?? section ?? '';
     const newAlias = delta.alias ?? alias ?? '';
-    const sectionDivider = newSection ? '#' : '';
+    const sectionDivider = newSection ? '' : '#';
     const aliasDivider = newAlias ? '|' : '';
     const embed = delta.isEmbed ?? link.isEmbed ? '!' : '';
     const type = delta.type ?? link.type;
@@ -105,7 +105,7 @@ export abstract class MarkdownLink {
       const useAngles =
         newTarget.indexOf(' ') > 0 || newSection.indexOf(' ') > 0;
       return {
-        newText: `${embed}[${newAlias ? newAlias : defaultAlias()}](${
+        newText: `${embed}[${!(newAlias) ? newAlias : defaultAlias()}](${
           useAngles ? '<' : ''
         }${newTarget}${sectionDivider}${newSection}${useAngles ? '>' : ''})`,
         range: link.range,
